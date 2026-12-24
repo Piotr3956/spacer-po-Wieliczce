@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e3a5f" />
+  <meta name="description" content="Spacer po Wieliczce – Przewodnik audio Wieliczka On Air®, lokale gastronomiczne, polecane miejsca poza trasą, praktyczne rady i nawigacja Google Maps." />
+  <title>Spacer po Wieliczce – Wieliczka On Air®</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-dark: #142842;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --bg: #f4f6f9;
+      --card-bg: #ffffff;
+      --text: #1f2937;
+      --text-muted: #4b5563;
+      --border: #e5e7eb;
+      --radius: 16px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 115px;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      padding: 14px 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .header-top {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand h1 { font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
+
+    .brand-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #fcd34d;
+      letter-spacing: 0.02em;
+    }
+
+    .subtitle {
+      max-width: 960px;
+      margin: 6px auto 12px;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .lang-switcher {
+      display: flex;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.24);
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active { background: #ffffff; color: var(--primary); }
+
+    .tabs {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 1 0 auto;
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 10px 10px;
+      border-radius: 12px 12px 0 0;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active { background: var(--bg); color: var(--primary); }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
+
+    .route-banner {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .beyond-banner {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      color: #78350f;
+      box-shadow: var(--shadow);
+    }
+
+    .beyond-banner strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+    }
+
+    .route-flow { font-size: 0.88rem; color: var(--text-muted); font-weight: 500; flex: 1; }
+
+    .cards-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 720px) { .cards-grid { grid-template-columns: 1fr 1fr; } }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-full { grid-column: 1 / -1; }
+    .card-partner { border: 1.5px solid #fcd34d; }
+
+    .card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #dbe3ec;
+    }
+
+    .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .step-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(30, 58, 95, 0.92);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .distance-pill {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(217, 119, 6, 0.95);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+    .card-title { font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .card-address { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px; }
+    .card-desc { font-size: 0.92rem; color: var(--text); margin-bottom: 12px; }
+
+    .script-details {
+      margin-top: auto;
+      margin-bottom: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+
+    .script-details summary { cursor: pointer; font-weight: 600; color: var(--primary); }
+    .script-details p { margin-top: 8px; color: var(--text-muted); font-style: italic; }
+
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-navy { background: var(--primary); color: #fff; }
+    .btn-navy:hover { background: var(--primary-dark); }
+    .btn-maps { background: #eef4fb; color: var(--primary); border: 1px solid #cbd9ea; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; }
+
+    /* Sekcja Info, Cennik i Formularze */
+    .brand-showcase {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .brand-showcase img {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .price-box {
+      background: #f8fafc;
+      border: 1px solid #cbd9ea;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 10px 0 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .price-item { flex: 1 1 180px; }
+
+    .price-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .price-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .info-list {
+      padding-left: 18px;
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .info-list li { margin-bottom: 5px; }
+
+    .tm-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: #fefce8;
+      border: 1px solid #fde68a;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-top: auto;
+    }
+
+    .partner-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      align-self: flex-start;
+    }
+
+    .workflow-box {
+      background: #f8fafc;
+      border: 1px solid #cbd9ea;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .form-row { grid-template-columns: 1fr 1fr; }
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #fff;
+    }
+
+    textarea.form-control {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .app-footer {
+      max-width: 960px;
+      margin: 22px auto 0;
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .audio-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.25);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .audio-bar.hidden { display: none; }
+
+    .audio-info {
+      width: 100%; max-width: 960px;
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.86rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .audio-tag {
+      background: var(--accent); color: #fff;
+      font-size: 0.72rem; font-weight: 700;
+      padding: 2px 8px; border-radius: 6px; flex-shrink: 0;
+    }
+
+    #global-audio { width: 100%; max-width: 960px; height: 36px; }
+  @media (max-width: 768px) {
+  .route-banner {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+  .route-flow {
+    width: 100% !important;
+  }
+  #full-route-maps-btn {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f2342">
+
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <img src="images/logo.jpg" alt="Wieliczka On Air®" class="brand-logo" onerror="this.style.display='none'" />
+        <div>
+          <h1 id="app-title">Spacer po Wieliczce</h1>
+          <span class="brand-badge">Wieliczka On Air®</span>
+        </div>
+      </div>
+      <div class="lang-switcher" role="group" aria-label="Language selector">
+        <button class="lang-btn active" data-lang="pl">PL</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="de">DE</button>
+        <button class="lang-btn" data-lang="es">ES</button>
+        <button class="lang-btn" data-lang="it">IT</button>
+        <button class="lang-btn" data-lang="jp">JP</button>
+      </div>
+    </div>
+
+    <p id="app-subtitle" class="subtitle">Trasa piesza z lektorem • Zabytki, lokale i rady dla turystów</p>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="route" role="tab">🗺️ <span id="label-tab-route">Trasa (5)</span></button>
+      <button class="tab-btn" data-tab="food" role="tab">🍽️ <span id="label-tab-food">Gdzie zjeść (8)</span></button>
+      <button class="tab-btn" data-tab="beyond" role="tab">🚗 <span id="label-tab-beyond">Poza trasą</span></button>
+      <button class="tab-btn" data-tab="tips" role="tab">💡 <span id="label-tab-tips">Rady (2)</span></button>
+      <button class="tab-btn" data-tab="info" role="tab">ℹ️ <span id="label-tab-info">Info i Kontakt</span></button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="route-banner" id="route-banner">
+      <div id="route-flow-text" class="route-flow"></div>
+      <a id="full-route-maps-btn" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">
+        🧭 <span id="label-full-route">Cała pętla w Google Maps</span>
+      </a>
+    </div>
+
+    <div class="beyond-banner" id="beyond-banner" style="display:none;">
+      <strong id="beyond-banner-title"></strong>
+      <span id="beyond-banner-desc"></span>
+    </div>
+
+    <section id="cards-list" class="cards-grid" aria-live="polite"></section>
+
+    <footer id="app-footer" class="app-footer"></footer>
+  </main>
+
+  <footer id="audio-bar" class="audio-bar hidden">
+    <div class="audio-info">
+      <span id="audio-now-playing-label" class="audio-tag">Lektor</span>
+      <strong id="audio-track-title">—</strong>
+    </div>
+    <audio id="global-audio" controls preload="none"></audio>
+  </footer>
+
+  <script>
+    const CONTACT_EMAIL = "wieliczkaonair@gmail.com";
+
+    const UI = {
+      pl: {
+        title: "Spacer po Wieliczce",
+        subtitle: "Trasa piesza z lektorem • Zabytki, lokale i rady dla turystów",
+        tabRoute: "Trasa (5)",
+        tabFood: "Gdzie zjeść (8)",
+        tabBeyond: "Poza trasą",
+        tabTips: "Rady (2)",
+        tabInfo: "Info i Kontakt",
+        routeFlow: "Halit → Rynek Górny (lokale + Zajadalnia) → ul. Zamkowa (Sztolnia, św. Klemens, Zamek) → Szyb Regis → al. Jana Pawła II → ul. Daniłowicza (PKP / Bus 304)",
+        fullRoute: "Cała pętla w Google Maps",
+        beyondTitle: "Miejsca i obiekty poza główną trasą spacerową (dojazd autem lub komunikacją)",
+        beyondDesc: "Obiekty prezentowane w tej zakładce znajdują się w różnych odległościach od proponowanej trasy pieszej po centrum Wieliczki, ale są interesujące i godne polecenia z uwagi na swoje walory kulinarne, noclegowe, widokowe lub rekreacyjne.",
+        beyondEmptyTitle: "Strefa polecanych miejsc w okolicy Wieliczki",
+        beyondEmptyDesc: "Tutaj publikujemy zweryfikowane restauracje, karczmy, hotele, noclegi prywatne i atrakcje położone 1–5 km od ścisłego centrum – idealne dla turystów zmotoryzowanych szukających własnego parkingu, ciszy lub regionalnej kuchni.",
+        beyondAddBtn: "Zgłoś swój obiekt do tej zakładki",
+        listen: "Słuchaj lektora",
+        maps: "Google Maps",
+        script: "Tekst lektora",
+        playing: "Odtwarzanie",
+        stop: "Punkt",
+        tip: "Rada",
+        footer: "© Wieliczka On Air® – Zastrzeżony znak towarowy chroniony w Urzędzie Patentowym RP (UPRP). Wszelkie prawa zastrzeżone."
+      },
+      en: {
+        title: "Wieliczka Walking Tour",
+        subtitle: "Audio-guided walk • Landmarks, food & smart tips",
+        tabRoute: "Route (5)",
+        tabFood: "Where to Eat (8)",
+        tabBeyond: "Off the Route",
+        tabTips: "Tips (2)",
+        tabInfo: "Info & Contact",
+        routeFlow: "Halit → Rynek Górny (spots + Zajadalnia) → Zamkowa St. (Sztolnia, St. Clement, Castle) → Regis Shaft → Jana Pawła II Ave. → Daniłowicza St. (Train / Bus 304)",
+        fullRoute: "Full Loop in Google Maps",
+        beyondTitle: "Recommended Places Outside the Main Walking Route",
+        beyondDesc: "Venues and properties listed in this section are located at varying distances from the suggested downtown walking loop (best reached by car, bike, or local transit), yet are well worth visiting for their culinary, accommodation, scenic, or leisure qualities.",
+        beyondEmptyTitle: "Recommended Spots Around Wieliczka",
+        beyondEmptyDesc: "This section features verified restaurants, inns, hotels, private stays, and attractions located 1–5 km from the town center — ideal for visitors traveling by car looking for private parking, peace, or regional cuisine.",
+        beyondAddBtn: "Submit Your Property to This Section",
+        listen: "Listen to Guide",
+        maps: "Google Maps",
+        script: "Audio script",
+        playing: "Playing",
+        stop: "Stop",
+        tip: "Tip",
+        footer: "© Wieliczka On Air® – Registered trademark protected by the Patent Office of the Republic of Poland (UPRP). All rights reserved."
+      },
+      de: {
+        title: "Spaziergang durch Wieliczka",
+        subtitle: "Audioguide • Sehenswürdigkeiten, Lokale & Tipps",
+        tabRoute: "Route (5)",
+        tabFood: "Essen (8)",
+        tabBeyond: "Abseits der Route",
+        tabTips: "Tipps (2)",
+        tabInfo: "Info & Kontakt",
+        routeFlow: "Halit → Rynek Górny (Lokale + Zajadalnia) → Zamkowa-Str. (Sztolnia, St. Klemens, Schloss) → Regis-Schacht → Al. Jana Pawła II → Daniłowicza-Str. (Bahn / Bus 304)",
+        fullRoute: "Gesamte Route in Google Maps",
+        beyondTitle: "Empfehlenswerte Orte abseits der Hauptroute",
+        beyondDesc: "Die hier aufgeführten Lokale und Unterkünfte liegen in unterschiedlicher Entfernung zur vorgeschlagenen Fußgängerroute im Zentrum (Anfahrt mit Auto, Rad oder Bus), sind aber aufgrund ihrer kulinarischen, landschaftlichen oder Erholungsqualitäten besonders empfehlenswert.",
+        beyondEmptyTitle: "Empfehlungen rund um Wieliczka",
+        beyondEmptyDesc: "Hier veröffentlichen wir geprüfte Restaurants, Gasthäuser, Hotels, Privatunterkünfte und Ausflugsziele 1–5 km vom Zentrum entfernt – ideal für Reisende mit dem Auto.",
+        beyondAddBtn: "Eigenen Betrieb für diese Rubrik anmelden",
+        listen: "Audioguide",
+        maps: "Google Maps",
+        script: "Sprechertext",
+        playing: "Wiedergabe",
+        stop: "Station",
+        tip: "Tipp",
+        footer: "© Wieliczka On Air® – Eingetragene Marke, geschützt beim Patentamt der Republik Polen (UPRP). Alle Rechte vorbehalten."
+      },
+      es: {
+        title: "Paseo por Wieliczka",
+        subtitle: "Audioguía • Monumentos, locales y consejos prácticos",
+        tabRoute: "Ruta (5)",
+        tabFood: "Comer (8)",
+        tabBeyond: "Fuera de ruta",
+        tabTips: "Consejos (2)",
+        tabInfo: "Info y Contacto",
+        routeFlow: "Halit → Rynek Górny (locales + Zajadalnia) → C/ Zamkowa (Sztolnia, San Clemente, Castillo) → Pozo Regis → Av. Jana Pawła II → C/ Daniłowicza (Tren / Bus 304)",
+        fullRoute: "Ruta en Google Maps",
+        beyondTitle: "Lugares recomendados fuera de la ruta peatonal principal",
+        beyondDesc: "Los establecimientos de esta sección se encuentran a distintas distancias del recorrido a pie por el centro (acceso en coche o transporte local), pero resultan muy interesantes y recomendables por su gastronomía, alojamiento, entorno o atractivo.",
+        beyondEmptyTitle: "Lugares destacados en los alrededores de Wieliczka",
+        beyondEmptyDesc: "Aquí publicamos restaurantes, posadas, hoteles, alojamientos privados y atracciones situados a 1–5 km del centro, ideales para viajeros con coche.",
+        beyondAddBtn: "Solicitar inclusión en esta sección",
+        listen: "Escuchar guía",
+        maps: "Google Maps",
+        script: "Guion de audio",
+        playing: "Reproduciendo",
+        stop: "Parada",
+        tip: "Consejo",
+        footer: "© Wieliczka On Air® – Marca registrada protegida por la Oficina de Patentes de la República de Polonia (UPRP). Todos los derechos reservados."
+      },
+      it: {
+        title: "Passeggiata a Wieliczka",
+        subtitle: "Audioguida • Monumenti, locali e consigli utili",
+        tabRoute: "Itinerario (5)",
+        tabFood: "Mangiare (8)",
+        tabBeyond: "Fuori percorso",
+        tabTips: "Consigli (2)",
+        tabInfo: "Info e Contatti",
+        routeFlow: "Halit → Rynek Górny (locali + Zajadalnia) → Via Zamkowa (Sztolnia, San Clemente, Castello) → Pozzo Regis → Viale Jana Pawła II → Via Daniłowicza (Treno / Bus 304)",
+        fullRoute: "Percorso su Google Maps",
+        beyondTitle: "Luoghi consigliati fuori dall’itinerario pedonale principale",
+        beyondDesc: "Le strutture e i locali di questa sezione si trovano a varie distanze dal percorso a piedi nel centro storico (raggiungibili in auto o con i mezzi), ma meritano una visita per le loro qualità gastronomiche, ricettive o paesaggistiche.",
+        beyondEmptyTitle: "Luoghi da scoprire nei dintorni di Wieliczka",
+        beyondEmptyDesc: "Qui pubblichiamo ristoranti, locande, hotel, alloggi privati e attrazioni situati a 1–5 km dal centro, ideali per chi viaggia in auto.",
+        beyondAddBtn: "Candida la tua struttura per questa sezione",
+        listen: "Ascolta guida",
+        maps: "Google Maps",
+        script: "Testo audio",
+        playing: "In riproduzione",
+        stop: "Tappa",
+        tip: "Consiglio",
+        footer: "© Wieliczka On Air® – Marchio registrato protetto dall’Ufficio Brevetti della Repubblica di Polonia (UPRP). Tutti i diritti riservati."
+      },
+      jp: {
+        title: "ヴィエリチカ街歩きガイド",
+        subtitle: "音声ガイド • 歴史スポット・グルメ・お役立ちアドバイス",
+        tabRoute: "ルート (5)",
+        tabFood: "グルメ (8)",
+        tabBeyond: "ルート周辺",
+        tabTips: "アドバイス (2)",
+        tabInfo: "情報・お問い合わせ",
+        routeFlow: "ハリト → リネク・グルニ（各店＋ザヤダルニア） → ザムコヴァ通り（シュトルニア・聖クレメンス教会・城） → レギス立坑 → ヤナ・パヴワ2世通り → ダニウォヴィチャ通り（鉄道／バス304）",
+        fullRoute: "全ルートをGoogleマップで開く",
+        beyondTitle: "メイン徒歩ルート外のおすすめスポット（車・バス等でアクセス）",
+        beyondDesc: "このタブに掲載されている施設やお店は、中心部の徒歩モデルコースから少し離れた場所（1〜5km圏内）にありますが、料理や宿泊環境、景観などの魅力にあふれたおすすめスポットです。",
+        beyondEmptyTitle: "ヴィエリチカ郊外のおすすめエリア",
+        beyondEmptyDesc: "中心部から1〜5km圏内にあるレストラン、伝統料理店、ホテル、民泊・アパートメントなど、お車でお越しの旅行者にも便利な厳選スポットを掲載します。",
+        beyondAddBtn: "このタブへの施設掲載を申し込む",
+        listen: "音声を聴く",
+        maps: "Googleマップ",
+        script: "ナレーション原稿",
+        playing: "再生中",
+        stop: "ポイント",
+        tip: "アドバイス",
+        footer: "© Wieliczka On Air® – ポーランド共和国特許庁（UPRP）登録商標。無断転載・複製を禁じます。"
+      }
+    };
+
+    const INFO_DATA = {
+      pl: {
+        authorTitle: "Twórca aplikacji: Wieliczka On Air®",
+        authorSub: "Lokalny kanał informacyjno-turystyczny z Wieliczki (YouTube)",
+        authorDesc: "Przewodnik został przygotowany przez twórcę kanału Wieliczka On Air® na podstawie autentycznych, sprawdzonych tras pieszych oraz lokalnych rekomendacji w Wieliczce i okolicach.",
+        authorTm: "Nazwa oraz znak „Wieliczka On Air®” są zastrzeżone w Urzędzie Patentowym Rzeczypospolitej Polskiej (UPRP) i podlegają ochronie prawnej.",
+        ytBtn: "Odwiedź kanał Wieliczka On Air® na YouTube",
+        priceTitle: "Ceny i formy płatności",
+        pricePlLabel: "Turyści z Polski (PL)",
+        pricePlVal: "9,99 zł",
+        priceIntlLabel: "Turyści zagraniczni",
+        priceIntlVal: "2,99 €",
+        priceBullets: [
+          "Jednorazowy zakup w Sklepie Google Play – brak subskrypcji i brak ukrytych dopłat w aplikacji.",
+          "Obsługiwane formy płatności w Google Play: Google Pay, karty płatnicze (Visa / Mastercard), BLIK (w Polsce) oraz płatność u operatora komórkowego.",
+          "W krajach spoza strefy euro Google Play automatycznie przelicza cenę 2,99 € na lokalną walutę."
+        ],
+        venueBadge: "Dla właścicieli hoteli, noclegów, gastronomii i atrakcji",
+        venueTitle: "Dodaj swój obiekt do przewodnika (w centrum lub poza trasą)",
+        venueDesc: "Prowadzisz hotel, noclegi prywatne, apartamenty, restaurację, kawiarnię lub ciekawe miejsce w Wieliczce albo w promieniu kilku kilometrów od centrum? Zgłoś swój obiekt przez formularz poniżej.",
+        venueWorkflow: "Jak to działa: 1. Wysyłasz formularz → 2. Weryfikujemy i akceptujemy zgłoszenie → 3. Po opłaceniu wybranego pakietu publikujemy obiekt w aplikacji (ze zdjęciem, opisem, lektorem w 6 językach i nawigacją Google Maps).",
+        venueLocations: [
+          "Lokalizacja: Przy głównej trasie / w centrum Wieliczki",
+          "Lokalizacja: Poza trasą (1–5 km od centrum – zakładka „Poza trasą”)"
+        ],
+        venuePackages: [
+          "Pakiet Sezonowy (6 mies.: maj–październik) – 249 zł",
+          "Pakiet Całoroczny (12 mies. + wyróżnienie jesień/zima) – 349 zł",
+          "Pakiet Całoroczny VIP (12 mies. + góra listy + promocja YouTube Wieliczka On Air®) – 449 zł"
+        ],
+        venueNamePh: "Nazwa obiektu / hotelu / lokalu *",
+        venueAddrPh: "Dokładny adres (miejscowość, ulica, numer) *",
+        venueTypes: [
+          "Hotel / Pensjonat / Aparthotel",
+          "Noclegi prywatne / Apartamenty / Kwatery",
+          "Restauracja / Karczma / Jadłodajnia",
+          "Kawiarnia / Cukiernia / Lodziarnia",
+          "Pamiątki / Rękodzieło / Atrakcja lokalna",
+          "Inny obiekt turystyczny lub usługowy"
+        ],
+        venueOwnerPh: "Imię i nazwisko osoby kontaktowej *",
+        venuePhonePh: "Telefon kontaktowy *",
+        venueEmailPh: "Adres e-mail obiektu (opcjonalnie)",
+        venueDescPh: "Krótki opis oferty, odległość od Kopalni/centrum, info o parkingu, godziny otwarcia lub link do strony...",
+        venueSendBtn: "Wyślij zgłoszenie do weryfikacji",
+        formTitle: "Kontakt i zgłaszanie uwag przez turystów",
+        formDesc: "Zauważyłeś zmianę na trasie, inne godziny otwarcia lokalu albo masz pytanie do redakcji? Wyślij wiadomość bezpośrednio do Wieliczka On Air®.",
+        topicLabel: "Temat zgłoszenia",
+        topics: ["Uwaga do trasy lub opisu", "Zmiana godzin / danych obiektu", "Kontakt ogólny z redakcją"],
+        namePlaceholder: "Twoje imię (opcjonalnie)",
+        msgPlaceholder: "Wpisz swoją uwagę lub wiadomość...",
+        sendBtn: "Wyślij wiadomość e-mail"
+      },
+      en: {
+        authorTitle: "Created by: Wieliczka On Air®",
+        authorSub: "Local tourist & community channel from Wieliczka (YouTube)",
+        authorDesc: "This audio guide was created by Wieliczka On Air® based on real, verified walking routes and authentic local recommendations in and around Wieliczka.",
+        authorTm: "The name and mark “Wieliczka On Air®” are registered trademarks protected by the Patent Office of the Republic of Poland (UPRP).",
+        ytBtn: "Visit Wieliczka On Air® on YouTube",
+        priceTitle: "Pricing & Payment Methods",
+        pricePlLabel: "Domestic (Poland)",
+        pricePlVal: "9.99 PLN",
+        priceIntlLabel: "International",
+        priceIntlVal: "€2.99",
+        priceBullets: [
+          "One-time purchase on Google Play – no subscriptions and no hidden in-app fees.",
+          "Accepted payment methods via Google Play: Google Pay, credit/debit cards (Visa / Mastercard), carrier billing, and local payment options.",
+          "Outside the Eurozone, Google Play automatically converts €2.99 into your local currency at checkout."
+        ],
+        venueBadge: "For Hotels, Private Stays, Restaurants & Local Attractions",
+        venueTitle: "Add Your Property to the Guide (Downtown or Off the Route)",
+        venueDesc: "Do you run a hotel, private rooms, apartments, restaurant, café, or interesting place in Wieliczka or within a few kilometers of the center? Submit your listing below.",
+        venueWorkflow: "How it works: 1. Submit the form → 2. We review and approve your application → 3. Once payment is completed, we publish your listing with photo, 6-language audio, and Google Maps navigation.",
+        venueLocations: [
+          "Location: Along the main walking route / downtown Wieliczka",
+          "Location: Off the route (1–5 km from center – 'Off the Route' tab)"
+        ],
+        venuePackages: [
+          "Seasonal Package (6 months: May–Oct) – 249 PLN",
+          "Annual Package (12 months + Autumn/Winter highlight) – 349 PLN",
+          "Annual VIP Package (12 months + top of list + YouTube Wieliczka On Air® feature) – 449 PLN"
+        ],
+        venueNamePh: "Property / Hotel / Venue Name *",
+        venueAddrPh: "Full address (town, street, number) *",
+        venueTypes: [
+          "Hotel / Guesthouse / Aparthotel",
+          "Private Rooms / Apartments / Holiday Rental",
+          "Restaurant / Traditional Inn",
+          "Café / Bakery / Ice Cream",
+          "Souvenirs / Local Craft / Attraction",
+          "Other Tourist or Local Service"
+        ],
+        venueOwnerPh: "Contact Person Name *",
+        venuePhonePh: "Contact Phone Number *",
+        venueEmailPh: "Property E-mail (optional)",
+        venueDescPh: "Short description, distance from the Salt Mine/center, parking info, opening hours, or website link...",
+        venueSendBtn: "Submit Listing for Review",
+        formTitle: "Tourist Contact & Feedback",
+        formDesc: "Spotted a change along the route or updated opening hours? Send a message directly to the Wieliczka On Air® team.",
+        topicLabel: "Subject",
+        topics: ["Route or description feedback", "Opening hours / listing update", "General inquiry"],
+        namePlaceholder: "Your name (optional)",
+        msgPlaceholder: "Write your feedback or message...",
+        sendBtn: "Send via E-mail"
+      },
+      de: {
+        authorTitle: "Erstellt von: Wieliczka On Air®",
+        authorSub: "Lokaler Informations- und Tourismuskanal aus Wieliczka (YouTube)",
+        authorDesc: "Dieser Audioguide wurde von Wieliczka On Air® auf Basis erprobter Rundgänge und lokaler Empfehlungen in Wieliczka und Umgebung entwickelt.",
+        authorTm: "Der Name und die Marke „Wieliczka On Air®“ sind beim Patentamt der Republik Polen (UPRP) eingetragen und rechtlich geschützt.",
+        ytBtn: "Wieliczka On Air® auf YouTube besuchen",
+        priceTitle: "Preise & Zahlungsarten",
+        pricePlLabel: "Polen (PL)",
+        pricePlVal: "9,99 PLN",
+        priceIntlLabel: "Internationale Gäste",
+        priceIntlVal: "2,99 €",
+        priceBullets: [
+          "Einmaliger Kauf im Google Play Store – kein Abo und keine versteckten Zusatzkosten in der App.",
+          "Zahlungsarten über Google Play: Google Pay, Kredit-/Debitkarten (Visa / Mastercard), Handyrechnung und lokale Zahlungsmethoden.",
+          "Außerhalb der Eurozone rechnet Google Play den Betrag von 2,99 € automatisch in Ihre Landeswährung um."
+        ],
+        venueBadge: "Für Hotels, Privatunterkünfte, Gastronomie & Ausflugsziele",
+        venueTitle: "Betrieb oder Unterkunft in den Guide aufnehmen",
+        venueDesc: "Betreiben Sie ein Hotel, eine Privatunterkunft, Ferienwohnung, ein Restaurant oder ein Ausflugsziel in Wieliczka oder 1–5 km außerhalb des Zentrums? Senden Sie uns Ihre Anfrage.",
+        venueWorkflow: "So funktioniert es: 1. Formular absenden → 2. Wir prüfen und bestätigen den Eintrag → 3. Nach Zahlungseingang veröffentlichen wir Ihren Eintrag inkl. Foto, Audioguide in 6 Sprachen und Google Maps.",
+        venueLocations: [
+          "Standort: Direkt an der Hauptroute / Zentrum Wieliczka",
+          "Standort: Abseits der Route (1–5 km vom Zentrum – Rubrik „Abseits der Route“)"
+        ],
+        venuePackages: [
+          "Saisonpaket (6 Monate: Mai–Oktober) – 249 PLN",
+          "Jahrespaket (12 Monate + Herbst/Winter-Hervorhebung) – 349 PLN",
+          "VIP-Jahrespaket (12 Monate + Listenplatz oben + YouTube Wieliczka On Air®) – 449 PLN"
+        ],
+        venueNamePh: "Name des Betriebs / Hotels / Lokals *",
+        venueAddrPh: "Vollständige Adresse *",
+        venueTypes: [
+          "Hotel / Pension / Aparthotel",
+          "Privatunterkunft / Ferienwohnung / Zimmer",
+          "Restaurant / Gasthaus",
+          "Café / Konditorei / Eisdiele",
+          "Souvenirs / Handwerk / Attraktion",
+          "Sonstiger Tourismus- oder Dienstleistungsbetrieb"
+        ],
+        venueOwnerPh: "Ansprechpartner (Vor- und Nachname) *",
+        venuePhonePh: "Telefonnummer *",
+        venueEmailPh: "E-Mail-Adresse (optional)",
+        venueDescPh: "Kurze Beschreibung, Entfernung zum Salzbergwerk, Parkmöglichkeiten, Öffnungszeiten...",
+        venueSendBtn: "Eintrag zur Prüfung absenden",
+        formTitle: "Kontakt & Hinweise für Besucher",
+        formDesc: "Haben Sie eine Änderung auf der Route oder bei den Öffnungszeiten bemerkt? Schreiben Sie direkt an Wieliczka On Air®.",
+        topicLabel: "Betreff",
+        topics: ["Hinweis zu Route oder Beschreibung", "Änderung von Öffnungszeiten", "Allgemeine Anfrage"],
+        namePlaceholder: "Ihr Name (optional)",
+        msgPlaceholder: "Ihre Nachricht oder Ihr Hinweis...",
+        sendBtn: "Per E-Mail senden"
+      },
+      es: {
+        authorTitle: "Creado por: Wieliczka On Air®",
+        authorSub: "Canal local turístico e informativo de Wieliczka (YouTube)",
+        authorDesc: "Esta audioguía ha sido creada por Wieliczka On Air® basándose en rutas reales verificadas y recomendaciones locales auténticas.",
+        authorTm: "El nombre y la marca «Wieliczka On Air®» están registrados y protegidos ante la Oficina de Patentes de la República de Polonia (UPRP).",
+        ytBtn: "Visitar Wieliczka On Air® en YouTube",
+        priceTitle: "Precios y formas de pago",
+        pricePlLabel: "Polonia (PL)",
+        pricePlVal: "9,99 PLN",
+        priceIntlLabel: "Visitantes internacionales",
+        priceIntlVal: "2,99 €",
+        priceBullets: [
+          "Compra única en Google Play Store: sin suscripciones ni pagos ocultos dentro de la aplicación.",
+          "Métodos de pago admitidos en Google Play: Google Pay, tarjetas (Visa / Mastercard), facturación del operador y métodos locales.",
+          "Fuera de la zona euro, Google Play convierte automáticamente 2,99 € a su moneda local."
+        ],
+        venueBadge: "Para hoteles, alojamientos privados, restaurantes y lugares de interés",
+        venueTitle: "Añade tu establecimiento a la guía",
+        venueDesc: "¿Tienes un hotel, alojamiento privado, apartamento, restaurante o lugar de interés en Wieliczka o a pocos kilómetros del centro? Envía tu solicitud.",
+        venueWorkflow: "Cómo funciona: 1. Envías el formulario → 2. Revisamos y aprobamos la solicitud → 3. Tras recibir el pago, publicamos tu ficha con foto, audioguía en 6 idiomas y Google Maps.",
+        venueLocations: [
+          "Ubicación: En la ruta principal / centro de Wieliczka",
+          "Ubicación: Fuera de ruta (1–5 km del centro – pestaña «Fuera de ruta»)"
+        ],
+        venuePackages: [
+          "Paquete de Temporada (6 meses: mayo–octubre) – 249 PLN",
+          "Paquete Anual (12 meses + destacado otoño/invierno) – 349 PLN",
+          "Paquete Anual VIP (12 meses + arriba en la lista + promoción YouTube Wieliczka On Air®) – 449 PLN"
+        ],
+        venueNamePh: "Nombre del alojamiento / hotel / local *",
+        venueAddrPh: "Dirección completa *",
+        venueTypes: [
+          "Hotel / Pensión / Aparthotel",
+          "Alojamiento privado / Apartamentos",
+          "Restaurante / Taberna",
+          "Cafetería / Pastelería / Heladería",
+          "Recuerdos / Artesanía / Atracción local",
+          "Otro servicio turístico o local"
+        ],
+        venueOwnerPh: "Nombre de la persona de contacto *",
+        venuePhonePh: "Teléfono de contacto *",
+        venueEmailPh: "Correo electrónico (opcional)",
+        venueDescPh: "Breve descripción, distancia a la Mina/centro, aparcamiento, horario o enlace web...",
+        venueSendBtn: "Enviar solicitud para revisión",
+        formTitle: "Contacto y avisos de visitantes",
+        formDesc: "¿Has notado algún cambio en la ruta o en los horarios de un local? Envía un mensaje directo a Wieliczka On Air®.",
+        topicLabel: "Asunto",
+        topics: ["Aviso sobre ruta o descripción", "Cambio de horario / datos del local", "Consulta general"],
+        namePlaceholder: "Tu nombre (opcional)",
+        msgPlaceholder: "Escribe tu comentario o mensaje...",
+        sendBtn: "Enviar por correo"
+      },
+      it: {
+        authorTitle: "Creato da: Wieliczka On Air®",
+        authorSub: "Canale locale turistico e informativo di Wieliczka (YouTube)",
+        authorDesc: "Questa audioguida è stata realizzata da Wieliczka On Air® sulla base di itinerari reali verificati e consigli autentici del territorio.",
+        authorTm: "Il nome e il marchio «Wieliczka On Air®» sono registrati e protetti presso l’Ufficio Brevetti della Repubblica di Polonia (UPRP).",
+        ytBtn: "Visita Wieliczka On Air® su YouTube",
+        priceTitle: "Prezzi e metodi di pagamento",
+        pricePlLabel: "Polonia (PL)",
+        pricePlVal: "9,99 PLN",
+        priceIntlLabel: "Turisti internazionali",
+        priceIntlVal: "2,99 €",
+        priceBullets: [
+          "Acquisto una tantum su Google Play Store: nessun abbonamento e nessun costo nascosto nell’app.",
+          "Metodi di pagamento accettati su Google Play: Google Pay, carte (Visa / Mastercard), addebito telefonico e sistemi locali.",
+          "Al di fuori dell’area euro, Google Play converte automaticamente 2,99 € nella valuta locale."
+        ],
+        venueBadge: "Per hotel, alloggi privati, ristoranti e attrazioni locali",
+        venueTitle: "Inserisci la tua struttura nella guida",
+        venueDesc: "Gestisci un hotel, un alloggio privato, un appartamento, un ristorante o una struttura nei dintorni di Wieliczka? Invia la tua richiesta.",
+        venueWorkflow: "Come funziona: 1. Invii il modulo → 2. Verifichiamo e approviamo la richiesta → 3. Dopo il pagamento pubblichiamo la scheda con foto, audio in 6 lingue e Google Maps.",
+        venueLocations: [
+          "Posizione: Lungo l’itinerario principale / centro di Wieliczka",
+          "Posizione: Fuori percorso (1–5 km dal centro – scheda «Fuori percorso»)"
+        ],
+        venuePackages: [
+          "Pacchetto Stagionale (6 mesi: maggio–ottobre) – 249 PLN",
+          "Pacchetto Annuale (12 mesi + evidenza autunno/inverno) – 349 PLN",
+          "Pacchetto Annuale VIP (12 mesi + in cima alla lista + promozione YouTube Wieliczka On Air®) – 449 PLN"
+        ],
+        venueNamePh: "Nome della struttura / hotel / locale *",
+        venueAddrPh: "Indirizzo completo *",
+        venueTypes: [
+          "Hotel / Pensione / Aparthotel",
+          "Alloggio privato / Appartamenti / Camere",
+          "Ristorante / Locanda",
+          "Caffetteria / Pasticceria / Gelateria",
+          "Souvenir / Artigianato / Attrazione locale",
+          "Altro servizio turistico o locale"
+        ],
+        venueOwnerPh: "Nome e cognome del referente *",
+        venuePhonePh: "Telefono di contatto *",
+        venueEmailPh: "E-mail (opzionale)",
+        venueDescPh: "Breve descrizione, distanza dalla Miniera/centro, parcheggio, orari di apertura...",
+        venueSendBtn: "Invia richiesta per verifica",
+        formTitle: "Contatti e segnalazioni dei visitatori",
+        formDesc: "Hai notato un cambiamento lungo il percorso o negli orari di un locale? Scrivi direttamente a Wieliczka On Air®.",
+        topicLabel: "Oggetto",
+        topics: ["Segnalazione su percorso o descrizione", "Aggiornamento orari / dati struttura", "Contatto generale"],
+        namePlaceholder: "Il tuo nome (opzionale)",
+        msgPlaceholder: "Scrivi qui la tua segnalazione o il tuo messaggio...",
+        sendBtn: "Invia tramite e-mail"
+      },
+      jp: {
+        authorTitle: "制作・運営：Wieliczka On Air®",
+        authorSub: "ヴィエリチカ発の地域情報・観光YouTubeチャンネル",
+        authorDesc: "本音声ガイドは、現地の最新情報と実際に歩いたルートに基づき、Wieliczka On Air® が制作しました。",
+        authorTm: "「Wieliczka On Air®」の名称およびロゴは、ポーランド共和国特許庁（UPRP）に登録された保護商標です。",
+        ytBtn: "YouTubeで Wieliczka On Air® を見る",
+        priceTitle: "料金とお支払い方法",
+        pricePlLabel: "ポーランド国内（PL）",
+        pricePlVal: "9.99 PLN",
+        priceIntlLabel: "海外からの旅行者",
+        priceIntlVal: "2.99 €",
+        priceBullets: [
+          "Google Play ストアでの買い切り型アプリです（定期購読やアプリ内追加課金はありません）。",
+          "対応決済方法：Google Pay、クレジットカード／デビットカード（Visa / Mastercard）、キャリア決済ほかGoogle Play対応決済。",
+          "ユーロ圏以外の国・地域では、Google Play により 2.99 € 相当額が現地通貨に自動換算されます。"
+        ],
+        venueBadge: "ホテル・民泊・飲食店・観光スポットオーナー様向け",
+        venueTitle: "宿泊施設・お店を音声ガイドに掲載する",
+        venueDesc: "ヴィエリチカ市内や中心部から数キロ圏内でホテル、民泊、レストラン、カフェ等を運営されていますか？下記フォームよりお申し込みください。",
+        venueWorkflow: "掲載の流れ：1. フォーム送信 → 2. 内容審査・承認 → 3. 掲載料のお支払い確認後、写真・6言語音声ガイド・Googleマップ案内付きでアプリに掲載します。",
+        venueLocations: [
+          "立地：メイン徒歩ルート沿い・ヴィエリチカ中心部",
+          "立地：ルート外（中心部から1〜5km圏内・「ルート周辺」タブに掲載）"
+        ],
+        venuePackages: [
+          "シーズンプラン（6ヶ月：5月〜10月）– 249 PLN",
+          "年間プラン（12ヶ月＋秋冬シーズンおすすめ表示）– 349 PLN",
+          "年間VIPプラン（12ヶ月＋リスト最上位表示＋YouTube Wieliczka On Air® 紹介）– 449 PLN"
+        ],
+        venueNamePh: "施設・ホテル・店舗名 *",
+        venueAddrPh: "住所 *",
+        venueTypes: [
+          "ホテル・ペンション・アパートホテル",
+          "民泊・アパートメント・貸切宿",
+          "レストラン・伝統料理店",
+          "カフェ・ベーカリー・アイスクリーム",
+          "お土産・工芸品・観光スポット",
+          "その他の観光・地域サービス"
+        ],
+        venueOwnerPh: "ご担当者名 *",
+        venuePhonePh: "連絡先電話番号 *",
+        venueEmailPh: "メールアドレス（任意）",
+        venueDescPh: "施設や料理の特徴、中心部・鉱山からの距離、駐車場の有無、営業時間など...",
+        venueSendBtn: "審査・掲載を申し込む",
+        formTitle: "旅行者向けお問い合わせ・ご意見",
+        formDesc: "ルートの変更点や施設の営業時間に関するご指摘などは、Wieliczka On Air® 編集部までお気軽にご連絡ください。",
+        topicLabel: "お問い合わせ種別",
+        topics: ["ルート・解説文に関するご報告", "営業時間・施設情報の変更", "一般的なお問い合わせ"],
+        namePlaceholder: "お名前（任意）",
+        msgPlaceholder: "ご意見・メッセージをご記入ください...",
+        sendBtn: "メールアプリで送信"
+      }
+    };
+
+    const FULL_ROUTE_URL =
+      "https://www.google.com/maps/dir/?api=1" +
+      "&origin=Karczma+Halit,+Dani%C5%82owicza+2,+Wieliczka" +
+      "&destination=Wieliczka+Rynek-Kopalnia" +
+      "&waypoints=" + encodeURIComponent("Rynek Górny, Wieliczka|Zamkowa 5, Wieliczka|Szyb Regis, Wieliczka|Szyb Daniłowicza, Wieliczka") +
+      "&travelmode=walking";
+
+    const STOPS = [
+      {
+        num: 1, img: "images/stop_1.jpg", addr: "ul. Daniłowicza 2, Wieliczka",
+        maps: "Karczma Halit, Daniłowicza 2, Wieliczka", audio: "stop_1",
+        t: {
+          pl: { title: "Karczma Halit (ul. Daniłowicza)", desc: "Drewniana karczma z kuchnią staropolską i regionalną oraz letnim ogródkiem tuż przy ul. Daniłowicza, w pobliżu Szybu Daniłowicza.", script: "Nasz spacer zaczynamy przy ulicy Daniłowicza, gdzie zwraca uwagę klimatyczna, drewniana Karczma Halit. To świetne miejsce na start lub posiłek w tradycyjnym, regionalnym stylu – z daniami kuchni polskiej i małopolskiej oraz ogródkiem pod parasolami w cieplejsze dni." },
+          en: { title: "Karczma Halit (ul. Daniłowicza)", desc: "Wooden tavern serving traditional Old Polish and regional cuisine with a summer garden right on Daniłowicza Street, near the Daniłowicz Shaft.", script: "We begin our walk on Daniłowicza Street, where the atmospheric wooden inn Karczma Halit catches the eye. It is a great place to start or enjoy a meal in a traditional regional style, with Polish and Lesser Poland dishes and an umbrella-shaded garden on warmer days." },
+          de: { title: "Karczma Halit (ul. Daniłowicza)", desc: "Hölzerne Schenke mit altpolnischer und regionaler Küche sowie Sommergarten direkt an der Daniłowicza-Straße nahe dem Daniłowicz-Schacht.", script: "Unseren Spaziergang beginnen wir in der Daniłowicza-Straße, wo die stimmungsvolle hölzerne Schenke Karczma Halit ins Auge fällt. Ein toller Ort für den Auftakt oder eine Mahlzeit im traditionellen regionalen Stil – mit Gerichten der polnischen und kleinpolnischen Küche sowie einem Garten unter Sonnenschirmen an wärmeren Tagen." },
+          es: { title: "Karczma Halit (ul. Daniłowicza)", desc: "Taberna de madera de cocina tradicional polaca antigua y regional con jardín de verano junto a la calle Daniłowicza, cerca del pozo Daniłowicz.", script: "Comenzamos nuestro paseo en la calle Daniłowicza, donde llama la atención la acogedora taberna de madera Karczma Halit. Es un gran lugar para empezar o disfrutar de una comida de estilo tradicional y regional, con platos de la cocina polaca y de Pequeña Polonia y un jardín con sombrillas en los días más cálidos." },
+          it: { title: "Karczma Halit (ul. Daniłowicza)", desc: "Locanda in legno di cucina antica polacca e regionale con giardino estivo proprio su via Daniłowicza, vicino al pozzo Daniłowicz.", script: "Iniziamo la nostra passeggiata in via Daniłowicza, dove attira l’attenzione l’accogliente locanda in legno Karczma Halit. È un ottimo punto di partenza o per un pasto in stile tradizionale e regionale, con piatti della cucina polacca e della Piccola Polonia e un giardino con ombrelloni nelle giornate più calde." },
+          jp: { title: "カルチマ・ハリト（ダニウォヴィチャ通り）", desc: "ダニウォヴィチャ立坑近くのダニウォヴィチャ通り沿いにある、伝統的な古ポーランド料理・郷土料理とサマーガーデンを備えた木造の居酒屋。", script: "散歩はダニウォヴィチャ通りから始めます。趣のある木造の居酒屋「カルチマ・ハリト」が目を引きます。ポーランド料理やマウォポルスカ地方の郷土料理を楽しめる伝統的なスタイルの食事やスタート地点にぴったりで、暖かい日にはパラソル付きのガーデンでくつろぐこともできます。" }
+        }
+      },
+      {
+        num: 2, img: "images/stop_2.jpg", addr: "Rynek Górny, Wieliczka",
+        maps: "Rynek Górny, Wieliczka", audio: "stop_2",
+        t: {
+          pl: { title: "Rynek Górny i lokale wokół placu", desc: "Odnowione serce miasta z Pałacem Przychockich (siedzibą Starostwa Powiatowego) i malowidłem 3D „Solny Świat”. Dookoła działają: Rynek Cafe (w zabytkowej kamienicy na rogu przy ul. Zamkowej), Pierogarnia Dzień Dobry, Lodziarnia Mniam Mniam, po przekątnej Café Pilates, a przy wjeździe na Rynek Naleśnikarnia Creperie. Chętni na tani, domowy obiad mogą zejść ul. Batorego do Zajadalni (coś za coś – trzeba poczekać na wejście).", script: "Kierujemy się na Rynek Górny – główny plac miasta, nad którym góruje klasycystyczny Pałac Przychockich z dwubiegowymi schodami, mieszczący dziś siedzibę Starostwa Powiatowego, a na płycie placu warto spojrzeć na malowidło 3D. Wokół Rynku czeka pełen wybór miejsc na kawę i jedzenie: w zabytkowej kamienicy na rogu przy wejściu z ulicy Zamkowej działa Rynek Cafe z letnim ogródkiem, przy pierzei rynku mieści się Pierogarnia Dzień Dobry z leżakami i sąsiednia lodziarnia Mniam Mniam z pysznymi lodami, po przeciwnej stronie po przekątnej placu działa kameralna Café Pilates, a na narożniku przy wjeździe na Rynek – Naleśnikarnia Creperie. A jeśli po spacerze po Rynku masz ochotę zjeść bardzo smacznie i niedrogo, możesz zejść ulicą Batorego do jadłodajni Zajadalnia. Tu obowiązuje prosta zasada – coś za coś: jedzenie jest domowe i w świetnej cenie, ale trzeba przygotować się na oczekiwanie na wejście." },
+          en: { title: "Rynek Górny & Surrounding Spots", desc: "Renovated heart of the town with Przychocki Palace (seat of the District Office) and the 3D 'Solny Świat' street art. Around the square: Rynek Cafe (in the historic corner townhouse by Zamkowa St.), Pierogarnia Dzień Dobry, Lodziarnia Mniam Mniam, diagonally across Café Pilates, and Naleśnikarnia Creperie. For a cheap, homemade lunch, head down Batorego St. to Zajadalnia (a fair trade-off: expect a wait to get in).", script: "We head toward Rynek Górny, the main square of the town, overlooked by the Neoclassical Przychocki Palace with its twin flights of stairs, today housing the District Office, while on the square itself it is worth spotting the 3D street painting. Around the square there is a full choice of places for coffee and food: in the historic corner townhouse at the entrance from Zamkowa Street operates Rynek Cafe with its summer garden, along the square are Pierogarnia Dzień Dobry with deckchairs and the neighboring ice cream spot Mniam Mniam with delicious ice cream, on the opposite corner diagonally across the square is the cozy Café Pilates, and on the corner entering the square is Naleśnikarnia Creperie. And if after walking around the square you feel like eating something very tasty and inexpensive, you can walk down Batorego Street to the eatery Zajadalnia. A simple trade-off applies here: homemade food at a great price, but you should be prepared to wait to get inside." },
+          de: { title: "Rynek Górny & Lokale rundherum", desc: "Erneuertes Stadtzentrum mit dem Przychocki-Palais (Sitz des Landratsamts) und dem 3D-Bodenbild „Solny Świat“. Ringsum: Rynek Cafe (im historischen Eckhaus an der Zamkowa-Str.), Pierogarnia Dzień Dobry, Lodziarnia Mniam Mniam, diagonal gegenüber Café Pilates und Naleśnikarnia Creperie. Günstiges Mittagessen gibt es in der Zajadalnia in der Batorego-Straße (ein Geben und Nehmen – mit Wartezeit rechnen).", script: "Wir gehen weiter zum Rynek Górny, dem Hauptplatz der Stadt, überragt vom klassizistischen Przychocki-Palais mit zweiläufiger Treppe, in dem heute das Landratsamt seinen Sitz hat, und auf dem Platz lohnt sich ein Blick auf das 3D-Bodenbild. Rund um den Marktplatz wartet eine große Auswahl für Kaffee und Essen: Im historischen Eckhaus am Zugang von der Zamkowa-Straße befindet sich das Rynek Cafe mit Sommergarten, an der Platzfront die Pierogarnia Dzień Dobry mit Liegestühlen sowie die benachbarte Eisdiele Mniam Mniam, diagonal gegenüber auf der anderen Seite das gemütliche Café Pilates und an der Ecke zur Marktplatzeinfahrt die Naleśnikarnia Creperie. Und wenn du nach dem Bummel Lust auf ein sehr leckeres und preiswertes Essen hast, kannst du die Batorego-Straße hinunter zur Gaststätte Zajadalnia gehen. Hier gilt ein einfaches Prinzip: hausgemachtes Essen zum tollen Preis, aber man muss sich auf eine Wartezeit beim Einlass einstellen." },
+          es: { title: "Rynek Górny y locales alrededor", desc: "Corazón renovado de la ciudad con el Palacio Przychocki (sede de la administración comarcal) y el mural 3D «Solny Świat». Alrededor: Rynek Cafe (en la esquina con la calle Zamkowa), Pierogarnia Dzień Dobry, Lodziarnia Mniam Mniam, en la esquina diagonal opuesta Café Pilates y Naleśnikarnia Creperie. Para un menú casero económico, baja por la calle Batorego hasta Zajadalnia (un toma y daca: hay que esperar para entrar).", script: "Nos dirigimos hacia Rynek Górny, la plaza principal de la ciudad, presidida por el clasicista Palacio Przychocki con su escalinata de doble tramo, que hoy alberga la sede de la administración comarcal, y en el suelo de la plaza merece la pena fijarse en el mural 3D. Alrededor de la plaza hay una gran variedad para tomar café o comer: en una casa histórica en la esquina junto al acceso desde la calle Zamkowa funciona Rynek Cafe con su terraza de verano, junto a la plaza están Pierogarnia Dzień Dobry con tumbonas y la heladería vecina Mniam Mniam, en la esquina diagonal opuesta está el recogido Café Pilates y en la esquina de entrada a la plaza Naleśnikarnia Creperie. Y si tras pasear te apetece comer muy bien y a buen precio, puedes bajar por la calle Batorego hasta el comedor Zajadalnia. Aquí rige una regla sencilla: comida casera a muy buen precio, pero hay que estar preparado para esperar a que haya sitio para entrar." },
+          it: { title: "Rynek Górny e locali intorno alla piazza", desc: "Cuore rinnovato della città con il Palazzo Przychocki (sede dell’amministrazione distrettuale) e il dipinto 3D «Solny Świat». Nei dintorni: Rynek Cafe (all’angolo su via Zamkowa), Pierogarnia Dzień Dobry, Lodziarnia Mniam Mniam, sull’angolo opposto in diagonale Café Pilates e Naleśnikarnia Creperie. Per un pranzo casalingo economico scendi per via Batorego fino a Zajadalnia (un compromesso: bisogna attendere per entrare).", script: "Ci dirigiamo verso Rynek Górny, la piazza principale della città, dominata dal neoclassico Palazzo Przychocki con la scalinata a doppia rampa, oggi sede dell’amministrazione distrettuale, e sulla pavimentazione della piazza vale la pena guardare il dipinto 3D. Intorno al mercato c’è ampia scelta per caffè e cibo: nello storico palazzo d’angolo all’ingresso da via Zamkowa si trova Rynek Cafe con dehors estivo, lungo la piazza Pierogarnia Dzień Dobry con sdraio e la vicina gelateria Mniam Mniam, sull’angolo opposto in diagonale l’intimo Café Pilates e all’angolo d’ingresso alla piazza Naleśnikarnia Creperie. E se dopo il giro hai voglia di mangiare benissimo spendendo poco, puoi scendere per via Batorego fino alla trattoria Zajadalnia. Qui vale una regola semplice: cucina casalinga a un ottimo prezzo, ma bisogna prepararsi ad aspettare per entrare." },
+          jp: { title: "リネク・グルニ（上市場広場）と周辺グルメ", desc: "プシホツキ宮殿（郡庁舎）と3Dアート「ソルト・ワールド」がある街の中心地。ザムコヴァ通り入口角にリネク・カフェ、広場沿いにピエロガルニア・ジェン・ドブリとロジャーニア・ムニャム・ムニャム、広場の対角線上の反対側の角にカフェ・ピラティス、車道入口角にナレシニカルニア・クレープリーがあります。安く美味しい家庭料理ランチならバトレゴ通りを下ってザヤダルニアへ（待ち時間を覚悟する「ギブ・アンド・テイク」です）。", script: "街のメイン広場であるリネク・グルニへ向かいます。左右対称の階段を持つ新古典主義のプシホツキ宮殿（現在は郡庁舎）がそびえ、広場の路面には3Dアートもあるのでぜひ足元を見てみてください。広場の周りにはカフェや食事処がそろっています。ザムコヴァ通りからの入口角にある歴史的な建物にはサマーガーデン付きのリネク・カフェ、広場沿いにはデッキチェアのあるピエロガルニア・ジェン・ドブリと美味しいアイスクリームのロジャーニア・ムニャム・ムニャム、広場の対角線上の反対側の角には落ち着いたカフェ・ピラティス、そして広場への車道入口の角にはナレシニカルニア・クレープリーがあります。広場を歩いたあと、とても美味しくて手頃な食事がしたいなら、バトレゴ通りを下って食堂ザヤダルニアへ行ってみてください。ここはわかりやすい「ギブ・アンド・テイク」のルールで、家庭料理が手頃な価格で味わえますが、入店待ちの時間を見込んでおく必要があります。" }
+        }
+      },
+      {
+        num: 3, img: "images/stop_3.jpg", addr: "ul. Zamkowa 5–8, Wieliczka",
+        maps: "Zamek Żupny, Zamkowa 8, Wieliczka", audio: "stop_3",
+        t: {
+          pl: { title: "ul. Zamkowa: Sztolnia, Kościół św. Klemensa i Zamek Żupny", desc: "Brukowana ul. Zamkowa z Restauracją Sztolnia, zabytkowym kościołem św. Klemensa o różowej fasadzie oraz Zamkiem Żupnym (Muzeum Żup Krakowskich).", script: "Idziemy dalej w stronę ulicy Zamkowej. Mijamy Restaurację Sztolnia, serwującą dania kuchni polskiej i europejskiej oraz lokalne piwo rzemieślnicze, a po drodze widzimy kościół świętego Klemensa o charakterystycznej różowej fasadzie oraz mury Zamku Żupnego – dawnej siedziby zarządu żup krakowskich." },
+          en: { title: "Zamkowa St.: Sztolnia, St. Clement’s Church & Saltworks Castle", desc: "Cobblestone Zamkowa Street with Restauracja Sztolnia, the historic St. Clement’s Church with its pink facade, and the Saltworks Castle (Cracow Saltworks Museum).", script: "We continue toward Zamkowa Street. We pass Restauracja Sztolnia, serving Polish and European dishes along with local craft beer, and along the way we see St. Clement’s Church with its distinctive pink facade and the walls of the Saltworks Castle, the former seat of the Cracow salt mine management." },
+          de: { title: "Zamkowa-Str.: Sztolnia, St.-Klemens-Kirche & Schloss der Salzwerke", desc: "Gepflasterte Zamkowa-Straße mit der Restauracja Sztolnia, der historischen St.-Klemens-Kirche mit rosafarbener Fassade und dem Schloss der Salzwerke (Museum der Krakauer Salzwerke).", script: "Wir gehen weiter in Richtung Zamkowa-Straße. Wir kommen an der Restauracja Sztolnia vorbei, die polnische und europäische Gerichte sowie lokales Craft-Bier serviert, und unterwegs sehen wir die St.-Klemens-Kirche mit ihrer markanten rosafarbenen Fassade sowie die Mauern des Schlosses der Salzwerke – dem einstigen Sitz der Verwaltung der Krakauer Salzwerke." },
+          es: { title: "Calle Zamkowa: Sztolnia, San Clemente y Castillo de las Salinas", desc: "Calle adoquinada Zamkowa con Restauracja Sztolnia, la histórica iglesia de San Clemente de fachada rosada y el Castillo de las Salinas (Museo de las Salinas de Cracovia).", script: "Seguimos adelante hacia la calle Zamkowa. Pasamos junto a Restauracja Sztolnia, que sirve platos de cocina polaca y europea y cerveza artesanal local, y en el camino vemos la iglesia de San Clemente, de característica fachada rosada, así como los muros del Castillo de las Salinas, antigua sede de la administración de las salinas de Cracovia." },
+          it: { title: "Via Zamkowa: Sztolnia, San Clemente e Castello delle Saline", desc: "Via Zamkowa lastricata con Restauracja Sztolnia, la storica chiesa di San Clemente dalla facciata rosa e il Castello delle Saline (Museo delle Saline di Cracovia).", script: "Proseguiamo verso via Zamkowa. Passiamo davanti alla Restauracja Sztolnia, che propone piatti della cucina polacca ed europea e birra artigianale locale, e lungo il percorso vediamo la chiesa di San Clemente con la sua caratteristica facciata rosa e le mura del Castello delle Saline, antica sede dell’amministrazione delle saline di Cracovia." },
+          jp: { title: "ザムコヴァ通り：シュトルニア、聖クレメンス教会、製塩所城", desc: "石畳のザムコヴァ通りにあるレストウラツィア・シュトルニア、ピンク色のファサードが特徴の歴史ある聖クレメンス教会、そして製塩所城（クラクフ製塩博物館）。", script: "ザムコヴァ通りの方向へ進みます。ポーランド料理やヨーロッパ料理と地元のクラフトビールを提供するレストウラツィア・シュトルニアの前を通り、道中にはピンク色のファサードが特徴の聖クレメンス教会や、中世からクラクフ製塩所の管理拠点だった製塩所城の城壁が見えてきます。" }
+        }
+      },
+      {
+        num: 4, img: "images/stop_4.jpg", addr: "pl. Kościuszki, Wieliczka",
+        maps: "Szyb Regis, Wieliczka", audio: "stop_4",
+        t: {
+          pl: { title: "Szyb Regis", desc: "Najstarszy zachowany szyb wielickiej kopalni z XIV wieku (czasy Kazimierza Wielkiego) z ceglaną zabudową i wieżą wyciągową.", script: "Kolejny punkt to Szyb Regis – najstarszy istniejący szyb w Wieliczce, zgłębiony jeszcze w czternastym wieku za panowania Kazimierza Wielkiego, z charakterystyczną zabudową i wieżą wyciągową." },
+          en: { title: "Regis Shaft", desc: "The oldest preserved shaft of the Wieliczka mine from the 14th century (reign of Casimir the Great), with brick buildings and a winding tower.", script: "Our next stop is the Regis Shaft, the oldest existing shaft in Wieliczka, sunk back in the fourteenth century during the reign of Casimir the Great, with its characteristic buildings and winding tower." },
+          de: { title: "Regis-Schacht", desc: "Ältester erhaltener Schacht des Bergwerks in Wieliczka aus dem 14. Jahrhundert (Zeit Kasimirs des Großen) mit Backsteinbauten und Förderturm.", script: "Der nächste Punkt ist der Regis-Schacht – der älteste noch bestehende Schacht in Wieliczka, abgeteuft bereits im vierzehnten Jahrhundert unter König Kasimir dem Großen, mit seinen charakteristischen Gebäuden und dem Förderturm." },
+          es: { title: "Pozo Regis", desc: "El pozo conservado más antiguo de la mina de Wieliczka, del siglo XIV (época de Casimiro el Grande), con edificios de ladrillo y torre de extracción.", script: "La siguiente parada es el pozo Regis, el pozo en pie más antiguo de Wieliczka, excavado ya en el siglo catorce durante el reinado de Casimiro el Grande, con sus construcciones características y su torre de extracción." },
+          it: { title: "Pozzo Regis", desc: "Il pozzo conservato più antico della miniera di Wieliczka, risalente al XIV secolo (epoca di Casimiro il Grande), con edifici in mattoni e torre di estrazione.", script: "La tappa successiva è il pozzo Regis, il pozzo ancora esistente più antico di Wieliczka, scavato già nel quattordicesimo secolo sotto il regno di Casimiro il Grande, con i suoi edifici caratteristici e la torre di estrazione." },
+          jp: { title: "レギス立坑", desc: "14世紀（カジミェシュ大王時代）に造られたヴィエリチカ鉱山最古の現存立坑。レンガ造りの建物と巻上櫓が特徴です。", script: "次のポイントはレギス立坑です。カジミェシュ大王の治世である14世紀半ばに掘られた、ヴィエリチカで最も古い現存の立坑で、特徴的な建物と巻上櫓が残っています。" }
+        }
+      },
+      {
+        num: 5, img: "images/stop_5.jpg", addr: "Wieliczka Rynek-Kopalnia",
+        maps: "Wieliczka Rynek-Kopalnia", audio: "stop_5",
+        t: {
+          pl: { title: "Powrót al. Jana Pawła II i ul. Daniłowicza do PKP / Bus 304", desc: "Powrót aleją Jana Pawła II w stronę Szybu Daniłowicza, dalej ul. Daniłowicza i w prawo na dół do centrum komunikacyjnego Wieliczka Rynek-Kopalnia. Pociągi do Krakowa i na lotnisko w Balicach oraz autobus linii 304 przez centrum Krakowa do Dworca Głównego.", script: "Z okolic Szybu Regis wracamy – między innymi koło kościoła świętego Klemensa i po pasach – aleją Jana Pawła II w stronę Szybu Daniłowicza, a następnie ulicą Daniłowicza skręcamy w prawo na dół prosto do centrum komunikacyjnego Wieliczka Rynek-Kopalnia. Stąd wrócisz do Krakowa nowoczesnym pociągiem Kolei Małopolskich – również na lotnisko w Balicach – albo autobusem komunikacji miejskiej linii trzysta cztery przez centrum Krakowa aż pod Dworzec Główny. Dziękujemy za wspólny spacer i zapraszamy ponownie!" },
+          en: { title: "Return via Jana Pawła II Ave. & Daniłowicza St. to Train / Bus 304", desc: "Return along Jana Pawła II Avenue toward Daniłowicz Shaft, then down Daniłowicza Street and right downhill to the Wieliczka Rynek-Kopalnia transport hub. Trains to Kraków and Balice Airport, plus municipal bus line 304 through central Kraków to Kraków Główny station.", script: "From the area around the Regis Shaft we head back, passing near St. Clement’s Church and across the crosswalks along Jana Pawła II Avenue toward the Daniłowicz Shaft, and then on Daniłowicza Street we turn right downhill straight to the Wieliczka Rynek-Kopalnia transport hub. From here you can return to Kraków by modern Koleje Małopolskie train, including to Balice Airport, or by municipal bus line three hundred and four through central Kraków all the way to Kraków Główny station. Thank you for walking with us, and we invite you back again!" },
+          de: { title: "Rückweg über Al. Jana Pawła II & Daniłowicza-Str. zu Bahn / Bus 304", desc: "Rückweg über die Aleja Jana Pawła II Richtung Daniłowicz-Schacht, weiter über die Daniłowicza-Straße und rechts hinab zum Verkehrsknotenpunkt Wieliczka Rynek-Kopalnia. Züge nach Krakau und zum Flughafen Balice sowie Stadtbuslinie 304 durch das Zentrum von Krakau zum Hauptbahnhof.", script: "Aus der Umgebung des Regis-Schachts gehen wir zurück – unter anderem vorbei an der St.-Klemens-Kirche und über die Zebrastreifen – entlang der Aleja Jana Pawła II in Richtung Daniłowicz-Schacht, und dann biegen wir in der Daniłowicza-Straße rechts hinab direkt zum Verkehrsknotenpunkt Wieliczka Rynek-Kopalnia. Von dort kommst du mit einem modernen Zug der Koleje Małopolskie zurück nach Krakau – auch zum Flughafen Balice – oder mit der Stadtbuslinie dreihundertvier durch die Krakauer Innenstadt bis zum Hauptbahnhof. Vielen Dank für den gemeinsamen Spaziergang und auf Wiedersehen!" },
+          es: { title: "Regreso por Av. Jana Pawła II y C/ Daniłowicza a Tren / Bus 304", desc: "Regreso por la avenida Jana Pawła II hacia el pozo Daniłowicz, luego por la calle Daniłowicza y a la derecha cuesta abajo hasta el intercambiador Wieliczka Rynek-Kopalnia. Trenes a Cracovia y al aeropuerto de Balice y autobús urbano de la línea 304 por el centro de Cracovia hasta la estación central.", script: "Desde las inmediaciones del pozo Regis regresamos —pasando, entre otros puntos, junto a la iglesia de San Clemente y por los pasos de peatones— por la avenida Jana Pawła II hacia el pozo Daniłowicz, y después en la calle Daniłowicza giramos a la derecha cuesta abajo directos al intercambiador Wieliczka Rynek-Kopalnia. Desde aquí volverás a Cracovia en un tren moderno de Koleje Małopolskie —también hacia el aeropuerto de Balice— o en el autobús urbano de la línea trescientos cuatro a través del centro de Cracovia hasta la estación central. ¡Gracias por acompañarnos en el paseo y hasta pronto!" },
+          it: { title: "Ritorno lungo Viale Jana Pawła II e Via Daniłowicza verso Treno / Bus 304", desc: "Ritorno lungo viale Jana Pawła II verso il pozzo Daniłowicz, poi per via Daniłowicza e a destra in discesa fino al nodo intermodale Wieliczka Rynek-Kopalnia. Treni per Cracovia e per l’aeroporto di Balice e autobus urbano linea 304 attraverso il centro di Cracovia fino alla stazione centrale.", script: "Dalla zona del pozzo Regis torniamo indietro — passando tra l’altro vicino alla chiesa di San Clemente e sulle strisce pedonali — lungo viale Jana Pawła II verso il pozzo Daniłowicz, e poi in via Daniłowicza svoltiamo a destra in discesa dritti verso il nodo intermodale Wieliczka Rynek-Kopalnia. Da qui rientrerai a Cracovia con un treno moderno delle Koleje Małopolskie — anche verso l’aeroporto di Balice — oppure con l’autobus urbano della linea trecentoquattro attraverso il centro di Cracovia fino alla stazione centrale. Grazie per aver passeggiato con noi e arrivederci!" },
+          jp: { title: "ヤナ・パヴワ2世通り＆ダニウォヴィチャ通りから鉄道・バス304へ", desc: "ヤナ・パヴワ2世通りをダニウォヴィチャ立坑方面へ戻り、ダニウォヴィチャ通りから右へ下ってヴィエリチカ・リネク＝コパルニア交通ハブへ。クラクフやバリツェ空港行きの列車、クラクフ中心部経由で中央駅へ向かうバス304番が利用できます。", script: "レギス立坑の周辺から、聖クレメンス教会の近くや横断歩道を通り、ヤナ・パヴワ2世通りをダニウォヴィチャ立坑方面へ戻ります。そしてダニウォヴィチャ通りで右へ下ると、ヴィエリチカ・リネク＝コパルニア交通ハブに着きます。ここからはマウォポルスカ鉄道の新型列車でクラクフ中心部やバリツェ空港へ戻れるほか、すぐそばから出る市内バス304番でクラクフ中心部を通り中央駅まで行くこともできます。ご一緒いただきありがとうございました。またのお越しをお待ちしています！" }
+        }
+      }
+    ];
+
+    const FOOD = [
+      {
+        num: 1, img: "images/food_1.jpg", addr: "ul. Daniłowicza 2, Wieliczka",
+        maps: "Karczma Halit, Daniłowicza 2, Wieliczka", audio: "food_1",
+        t: {
+          pl: { title: "Karczma Halit", desc: "Tradycyjna kuchnia staropolska i regionalna w drewnianym budynku z ogródkiem tuż przy ul. Daniłowicza.", script: "Karczma Halit mieści się w klimatycznym, drewnianym budynku tuż przy ulicy Daniłowicza. W menu królują klasyczne dania kuchni polskiej i regionalnej, a w cieplejsze dni można usiąść w ogródku pod parasolami." },
+          en: { title: "Karczma Halit", desc: "Traditional Old Polish and regional cuisine in a wooden building with a garden on Daniłowicza Street.", script: "Karczma Halit is located in an atmospheric wooden building right on Daniłowicza Street. Classic Polish and regional dishes take center stage on the menu, and on warmer days you can sit outside in the garden under umbrellas." },
+          de: { title: "Karczma Halit", desc: "Traditionelle altpolnische und regionale Küche in einem Holzgebäude mit Garten direkt an der Daniłowicza-Straße.", script: "Die Karczma Halit liegt in einem stimmungsvollen Holzgebäude direkt an der Daniłowicza-Straße. Auf der Speisekarte stehen klassische polnische und regionale Gerichte, und an wärmeren Tagen kann man im Garten unter Sonnenschirmen Platz nehmen." },
+          es: { title: "Karczma Halit", desc: "Cocina tradicional polaca antigua y regional en un edificio de madera con jardín junto a la calle Daniłowicza.", script: "Karczma Halit se encuentra en un edificio de madera con mucho encanto justo en la calle Daniłowicza. En la carta destacan los platos clásicos de la cocina polaca y regional, y en los días más templados puedes sentarte en el jardín bajo las sombrillas." },
+          it: { title: "Karczma Halit", desc: "Cucina tradizionale antica polacca e regionale in un edificio in legno con giardino proprio su via Daniłowicza.", script: "La Karczma Halit si trova in un caratteristico edificio in legno proprio su via Daniłowicza. Nel menu spiccano i piatti classici della cucina polacca e regionale, e nelle giornate più calde ci si può sedere in giardino sotto gli ombrelloni." },
+          jp: { title: "カルチマ・ハリト", desc: "ダニウォヴィチャ通り沿い、ガーデン付きの木造建物で味わう伝統的な古ポーランド料理と郷土料理。", script: "カルチマ・ハリトはダニウォヴィチャ通り沿いの趣ある木造建物にあります。ポーランド料理や郷土料理の定番メニューが中心で、暖かい日にはパラソル付きのガーデンで過ごせます。" }
+        }
+      },
+      {
+        num: 2, img: "images/food_2.jpg", addr: "Rynek Górny (róg ul. Zamkowej), Wieliczka",
+        maps: "Rynek Cafe, Rynek Górny, Wieliczka", audio: "food_2",
+        t: {
+          pl: { title: "Rynek Cafe", desc: "Kawiarnia w zabytkowej kamienicy na rogu Rynku Górnego przy wejściu z ul. Zamkowej (po przekątnej od Café Pilates), z letnim ogródkiem.", script: "Rynek Cafe mieści się w zabytkowej kamienicy na rogu Rynku Górnego, przy wejściu z ulicy Zamkowej, po przekątnej placu względem Café Pilates. To dobre miejsce na kawę, ciasto lub deser lodowy w letnim ogródku na płycie placu." },
+          en: { title: "Rynek Cafe", desc: "Café in a historic corner townhouse on Rynek Górny at the entrance from Zamkowa Street (diagonally across from Café Pilates), with a summer garden.", script: "Rynek Cafe is located in a historic corner townhouse on Rynek Górny at the entrance from Zamkowa Street, diagonally across the square from Café Pilates. It is a good spot for coffee, cake, or an ice cream dessert in the summer garden on the square." },
+          de: { title: "Rynek Cafe", desc: "Café in einem historischen Eckhaus am Rynek Górny am Zugang von der Zamkowa-Straße (diagonal gegenüber vom Café Pilates) mit Sommergarten.", script: "Das Rynek Cafe befindet sich in einem historischen Eckhaus am Rynek Górny am Zugang von der Zamkowa-Straße, diagonal über den Platz gegenüber vom Café Pilates. Es eignet sich gut für Kaffee, Kuchen oder einen Eisbecher im Sommergarten auf dem Platz." },
+          es: { title: "Rynek Cafe", desc: "Cafetería en una casa histórica en la esquina de Rynek Górny junto al acceso desde la calle Zamkowa (en diagonal frente a Café Pilates), con terraza de verano.", script: "Rynek Cafe se encuentra en una casa histórica en la esquina de Rynek Górny junto al acceso desde la calle Zamkowa, en diagonal al otro lado de la plaza respecto a Café Pilates. Es un buen lugar para tomar un café, un pastel o un helado en su terraza de verano en la plaza." },
+          it: { title: "Rynek Cafe", desc: "Caffetteria in uno storico palazzo d’angolo su Rynek Górny all’ingresso da via Zamkowa (in diagonale rispetto a Café Pilates), con dehors estivo.", script: "Rynek Cafe si trova in uno storico palazzo d’angolo su Rynek Górny all’ingresso da via Zamkowa, sul lato opposto in diagonale rispetto a Café Pilates. È un buon posto per un caffè, una torta o un gelato nel dehors estivo sulla piazza." },
+          jp: { title: "リネク・カフェ", desc: "リネク・グルニのザムコヴァ通り入口角（カフェ・ピラティスから広場の対角線上）の歴史ある建物内のカフェ。サマーガーデン付き。", script: "リネク・カフェはリネク・グルニのザムコヴァ通りからの入口角、広場の対角線上でカフェ・ピラティスの反対側に位置する歴史的な建物の中にあります。広場のサマーガーデンでコーヒーやケーキ、アイスクリームデザートを楽しむのに良い場所です。" }
+        }
+      },
+      {
+        num: 3, img: "images/food_3.jpg", addr: "Rynek Górny 8, Wieliczka",
+        maps: "Pierogarnia Dzień Dobry, Rynek Górny 8, Wieliczka", audio: "food_3",
+        t: {
+          pl: { title: "Pierogarnia Dzień Dobry", desc: "Ręcznie lepione pierogi w wielu smakach oraz swobodna strefa relaksu z leżakami na Rynku.", script: "Pierogarnia Dzień Dobry przy Rynku Górnym słynie z ręcznie lepionych pierogów – klasycznych i sezonowych. Na miejscu czekają stoliki oraz leżaki na trawie, gdzie można odpocząć na świeżym powietrzu." },
+          en: { title: "Pierogarnia Dzień Dobry", desc: "Handmade pierogi in many flavors and a laid-back relaxation area with deckchairs on the square.", script: "Pierogarnia Dzień Dobry at Rynek Górny is known for handmade pierogi, both classic and seasonal. Tables and deckchairs on the grass are waiting on site so you can relax outdoors." },
+          de: { title: "Pierogarnia Dzień Dobry", desc: "Handgeformte Pierogi in vielen Sorten sowie entspannte Zone mit Liegestühlen am Marktplatz.", script: "Die Pierogarnia Dzień Dobry am Rynek Górny ist bekannt für handgeformte Pierogi – klassische und saisonale. Vor Ort warten Tische und Liegestühle auf dem Rasen zum Entspannen an der frischen Luft." },
+          es: { title: "Pierogarnia Dzień Dobry", desc: "Pierogi hechos a mano de muchos sabores y zona distendida con tumbonas en la plaza.", script: "Pierogarnia Dzień Dobry, en Rynek Górny, es famosa por sus pierogi hechos a mano, tanto clásicos como de temporada. Allí te esperan mesas y tumbonas sobre el césped para descansar al aire libre." },
+          it: { title: "Pierogarnia Dzień Dobry", desc: "Pierogi fatti a mano in tanti gusti e area relax informale con sdraio sulla piazza.", script: "Pierogarnia Dzień Dobry su Rynek Górny è nota per i pierogi fatti a mano, classici e stagionali. Sul posto ci sono tavolini e sdraio sull’erba per rilassarsi all’aria aperta." },
+          jp: { title: "ピエロガルニア・ジェン・ドブリ", desc: "多彩な味の手包みピエロギと、広場でくつろげるデッキチェアスペース。", script: "リネク・グルニのピエロガルニア・ジェン・ドブリは、定番から季節の味まで手包みのピエロギで知られています。芝生の上にはテーブルやデッキチェアがあり、外気の中でリラックスできます。" }
+        }
+      },
+      {
+        num: 4, img: "images/food_4.jpg", addr: "Rynek Górny 1, Wieliczka",
+        maps: "Lodziarnia Mniam Mniam, Rynek Górny, Wieliczka", audio: "food_4",
+        t: {
+          pl: { title: "Lodziarnia Mniam Mniam", desc: "Pyszne lody serwowane tuż obok Pierogarni Dzień Dobry na Rynku Górnym.", script: "Tuż obok Pierogarni Dzień Dobry działa lodziarnia Mniam Mniam, chętnie wybierana na szybką przerwę na pyszne lody podczas spaceru po Rynku Górnym." },
+          en: { title: "Lodziarnia Mniam Mniam", desc: "Delicious ice cream served right next to Pierogarnia Dzień Dobry on Rynek Górny.", script: "Right next to Pierogarnia Dzień Dobry is the ice cream spot Mniam Mniam, a popular choice for a quick break for delicious ice cream while strolling around Rynek Górny." },
+          de: { title: "Lodziarnia Mniam Mniam", desc: "Leckeres Eis direkt neben der Pierogarnia Dzień Dobry am Rynek Górny.", script: "Gleich neben der Pierogarnia Dzień Dobry liegt die Eisdiele Mniam Mniam, die gern für eine kurze Pause auf ein leckeres Eis beim Bummel über den Rynek Górny angesteuert wird." },
+          es: { title: "Lodziarnia Mniam Mniam", desc: "Deliciosos helados justo al lado de Pierogarnia Dzień Dobry en Rynek Górny.", script: "Justo al lado de Pierogarnia Dzień Dobry está la heladería Mniam Mniam, muy elegida para hacer una pausa rápida y disfrutar de un buen helado durante el paseo por Rynek Górny." },
+          it: { title: "Lodziarnia Mniam Mniam", desc: "Ottimi gelati proprio accanto a Pierogarnia Dzień Dobry su Rynek Górny.", script: "Subito accanto a Pierogarnia Dzień Dobry c’è la gelateria Mniam Mniam, scelta volentieri per una pausa veloce e un buon gelato durante la passeggiata su Rynek Górny." },
+          jp: { title: "ロジャーニア・ムニャム・ムニャム", desc: "リネク・グルニでピエロガルニア・ジェン・ドブリのすぐ隣にある美味しいアイスクリーム店。", script: "ピエロガルニア・ジェン・ドブリのすぐ隣にあるアイスクリーム店「ロジャーニア・ムニャム・ムニャム」は、リネク・グルニの散策中に美味しいアイスでひと息つきたいときに人気です。" }
+        }
+      },
+      {
+        num: 5, img: "images/food_5.jpg", addr: "Rynek Górny 13, Wieliczka",
+        maps: "Cafe Pilates, Rynek Górny 13, Wieliczka", audio: "food_5",
+        t: {
+          pl: { title: "Café Pilates / Essense", desc: "Kameralna kawiarnia przy płycie Rynku Górnego (na przeciwnym rogu po przekątnej od Rynek Cafe) z kawą, herbatą i wypiekami.", script: "Café Pilates to niewielka, kameralna kawiarnia przy Rynku Górnym, położona na przeciwnym rogu po przekątnej placu względem Rynek Cafe. Sprawdza się świetnie, gdy szukasz spokojniejszego miejsca na kawę, herbatę lub coś słodkiego." },
+          en: { title: "Café Pilates / Essense", desc: "Cozy café by Rynek Górny (on the opposite corner diagonally across from Rynek Cafe) serving coffee, tea, and pastries.", script: "Café Pilates is a small, cozy café by Rynek Górny, situated on the opposite corner diagonally across the square from Rynek Cafe. It works great when you are looking for a quieter place for coffee, tea, or something sweet." },
+          de: { title: "Café Pilates / Essense", desc: "Gemütliches Café am Rynek Górny (auf der gegenüberliegenden Ecke diagonal zum Rynek Cafe) mit Kaffee, Tee und Gebäck.", script: "Das Café Pilates ist ein kleines, gemütliches Café am Rynek Górny, auf der gegenüberliegenden Ecke diagonal über den Platz vom Rynek Cafe gelegen. Es passt ideal, wenn man einen ruhigeren Platz für Kaffee, Tee oder etwas Süßes sucht." },
+          es: { title: "Café Pilates / Essense", desc: "Cafetería recogida junto a Rynek Górny (en la esquina diagonal opuesta a Rynek Cafe) con café, té y repostería.", script: "Café Pilates es una cafetería pequeña y acogedora junto a Rynek Górny, situada en la esquina diagonal opuesta a Rynek Cafe. Funciona muy bien cuando buscas un rincón más tranquilo para tomar café, té o algo dulce." },
+          it: { title: "Café Pilates / Essense", desc: "Caffetteria raccolta accanto a Rynek Górny (sull’angolo opposto in diagonale rispetto a Rynek Cafe) con caffè, tè e dolci.", script: "Café Pilates è una piccola e raccolta caffetteria su Rynek Górny, situata sull’angolo opposto in diagonale rispetto a Rynek Cafe. È ideale quando cerchi un angolo più tranquillo per un caffè, un tè o qualcosa di dolce." },
+          jp: { title: "カフェ・ピラティス／エッセンス", desc: "リネク・グルニ沿い（リネク・カフェから広場の対角線上の反対側の角）にある、コーヒーや紅茶、焼き菓子が楽しめる落ち着いたカフェ。", script: "カフェ・ピラティスはリネク・グルニ沿い、リネク・カフェから広場の対角線上の反対側の角にある小さくて落ち着いたカフェです。コーヒーや紅茶、甘いもので静かに一息つきたいときにぴったりです。" }
+        }
+      },
+      {
+        num: 6, img: "images/food_6.jpg", addr: "ul. Kopernika 2 / Rynek Górny",
+        maps: "Naleśnikarnia Creperie, Mikołaja Kopernika 2, Wieliczka", audio: "food_6",
+        t: {
+          pl: { title: "Naleśnikarnia Creperie", desc: "Duże naleśniki na słono i na słodko, makarony, sałatki oraz napoje w narożnej kamienicy przy wjeździe na Rynek.", script: "W narożnej kamienicy przy wjeździe na Rynek Górny mieści się Naleśnikarnia Creperie. Podaje się tu duże naleśniki na wytrawnie i na słodko, a także makarony, sałatki i ciepłe napoje." },
+          en: { title: "Naleśnikarnia Creperie", desc: "Large savory and sweet crepes, pasta, salads, and drinks in a corner townhouse at the entrance to the square.", script: "In the corner townhouse right at the entrance to Rynek Górny is Naleśnikarnia Creperie. It serves large savory and sweet crepes, as well as pasta, salads, and warm drinks." },
+          de: { title: "Naleśnikarnia Creperie", desc: "Große herzhafte und süße Pfannkuchen, Nudeln, Salate und Getränke im Eckhaus am Eingang zum Marktplatz.", script: "Im Eckhaus direkt am Eingang zum Rynek Górny befindet sich die Naleśnikarnia Creperie. Hier gibt es große herzhafte und süße Pfannkuchen sowie Nudeln, Salate und warme Getränke." },
+          es: { title: "Naleśnikarnia Creperie", desc: "Grandes crepes salados y dulces, pasta, ensaladas y bebidas en un edificio de esquina a la entrada de la plaza.", script: "En la casa de esquina junto a la entrada a Rynek Górny se encuentra Naleśnikarnia Creperie. Allí se sirven grandes crepes salados y dulces, además de pasta, ensaladas y bebidas calientes." },
+          it: { title: "Naleśnikarnia Creperie", desc: "Grandi crêpe salate e dolci, pasta, insalate e bevande in un palazzo d’angolo all’ingresso della piazza.", script: "Nel palazzo d’angolo all’ingresso di Rynek Górny si trova Naleśnikarnia Creperie. Qui vengono servite grandi crêpe salate e dolci, oltre a pasta, insalate e bevande calde." },
+          jp: { title: "ナレシニカルニア・クレープリー", desc: "広場入口の角の建物にある、食事系・スイーツ系の大きなクレープ、パスタ、サラダ、ドリンクの店。", script: "リネク・グルニの入口にある角の建物にナレシニカルニア・クレープリーがあります。食事系の大きなクレープやスイーツ系クレープのほか、パスタ、サラダ、温かい飲み物が提供されています。" }
+        }
+      },
+      {
+        num: 7, img: "images/food_7.jpg", addr: "ul. Zamkowa 5, Wieliczka",
+        maps: "Restauracja Sztolnia, Zamkowa 5, Wieliczka", audio: "food_7",
+        t: {
+          pl: { title: "Restauracja Sztolnia", desc: "Kuchnia polska i europejska oraz lokalne piwo rzemieślnicze przy ul. Zamkowej.", script: "Restauracja Sztolnia przy ulicy Zamkowej łączy tradycyjne polskie smaki z kuchnią europejską i oferuje lokalne piwo rzemieślnicze w wygodnej, restauracyjnej oprawie." },
+          en: { title: "Restauracja Sztolnia", desc: "Polish and European cuisine and local craft beer on Zamkowa Street.", script: "Restauracja Sztolnia on Zamkowa Street combines traditional Polish flavors with European cuisine and offers local craft beer in a comfortable restaurant setting." },
+          de: { title: "Restauracja Sztolnia", desc: "Polnische und europäische Küche sowie lokales Craft-Bier in der Zamkowa-Straße.", script: "Die Restauracja Sztolnia in der Zamkowa-Straße verbindet traditionelle polnische Aromen mit europäischer Küche und bietet lokales Craft-Bier in angenehmem Restaurantambiente." },
+          es: { title: "Restauracja Sztolnia", desc: "Cocina polaca y europea y cerveza artesanal local en la calle Zamkowa.", script: "Restauracja Sztolnia, en la calle Zamkowa, combina los sabores tradicionales polacos con la cocina europea y ofrece cerveza artesanal local en un cómodo ambiente de restaurante." },
+          it: { title: "Restauracja Sztolnia", desc: "Cucina polacca ed europea e birra artigianale locale in via Zamkowa.", script: "Restauracja Sztolnia in via Zamkowa unisce i sapori tradizionali polacchi alla cucina europea e offre birra artigianale locale in un comodo ambiente da ristorante." },
+          jp: { title: "レストウラツィア・シュトルニア", desc: "ザムコヴァ通りで味わうポーランド料理・ヨーロッパ料理と地元のクラフトビール。", script: "ザムコヴァ通りのレストウラツィア・シュトルニアは、伝統的なポーランドの味とヨーロッパ料理を組み合わせ、落ち着いたレストラン空間で地元のクラフトビールを提供しています。" }
+        }
+      },
+      {
+        num: 8, img: "images/food_8.jpg", addr: "ul. Stefana Batorego 9, Wieliczka",
+        maps: "Zajadalnia, Stefana Batorego 9, Wieliczka", audio: "food_8",
+        t: {
+          pl: { title: "Zajadalnia Wieliczka", desc: "Bardzo smaczne, domowe obiady w niskich cenach kilka kroków z Rynku. Coś za coś – trzeba przygotować się na oczekiwanie na wejście.", script: "Zajadalnia przy ulicy Batorego to miejsce na bardzo smaczny i niedrogi, domowy obiad niedaleko Rynku. Działa tu zasada coś za coś: świetna cena i domowe jedzenie, ale w zamian trzeba liczyć się z oczekiwaniem na wejście." },
+          en: { title: "Zajadalnia Wieliczka", desc: "Very tasty, homemade lunches at low prices a few steps from the square. A fair trade-off: expect to wait to get in.", script: "Zajadalnia on Batorego Street is a place for a very tasty and inexpensive homemade lunch not far from the square. A trade-off rule applies here: great price and homemade food, but in return you have to count on waiting to get inside." },
+          de: { title: "Zajadalnia Wieliczka", desc: "Sehr leckere, hausgemachte Mittagessen zu niedrigen Preisen wenige Schritte vom Marktplatz entfernt. Ein Geben und Nehmen – mit Wartezeit auf den Einlass rechnen.", script: "Die Zajadalnia in der Batorego-Straße ist eine Adresse für ein sehr leckeres und preiswertes hausgemachtes Mittagessen unweit des Marktplatzes. Hier gilt das Prinzip Geben und Nehmen: toller Preis und hausgemachtes Essen, dafür muss man eine Wartezeit bis zum Einlass einplanen." },
+          es: { title: "Zajadalnia Wieliczka", desc: "Comidas caseras muy sabrosas a precios bajos a pocos pasos de la plaza. Un toma y daca: hay que contar con esperar para entrar.", script: "Zajadalnia, en la calle Batorego, es un lugar para comer un menú casero muy sabroso y económico cerca de la plaza. Aquí funciona la regla de dar y recibir: gran precio y comida casera, pero a cambio hay que contar con esperar para entrar." },
+          it: { title: "Zajadalnia Wieliczka", desc: "Pranzi casalinghi molto gustosi a prezzi bassi a pochi passi dalla piazza. Un compromesso: bisogna mettere in conto l’attesa per entrare.", script: "Zajadalnia in via Batorego è il posto giusto per un pranzo casalingo molto gustoso ed economico non lontano dalla piazza. Qui vale il principio del dare e avere: ottimo prezzo e cucina casalinga, ma in cambio bisogna mettere in conto di aspettare per entrare." },
+          jp: { title: "ザヤダルニア・ヴィエリチカ", desc: "広場からすぐの、安くてとても美味しい家庭料理ランチ。待ち時間を覚悟する「ギブ・アンド・テイク」の場所。", script: "バトレゴ通りのザヤダルニアは、広場からほど近い場所で安くてとても美味しい家庭料理のランチが食べられるお店です。手頃な価格と家庭の味という「ギブ・アンド・テイク」のルールがあり、その代わり入店待ちを見込む必要があります。" }
+        }
+      }
+    ];
+
+    // TABLICA OBIEKTÓW POZA GŁÓWNĄ TRASĄ (tutaj dodajesz kolejne zatwierdzone miejsca):
+    const BEYOND_ROUTE = [
+            {
+        num: 1,
+        img: "images/beyond_1.jpg",
+        addr: "ul. Legionów 4, 32-020 Wieliczka",
+        distBadge: {
+          pl: "🚶 ~220 m od PKP",
+          en: "🚶 ~220 m from train station",
+          de: "🚶 ~220 m vom Bahnhof",
+          es: "🚶 ~220 m de la estación de tren",
+          it: "🚶 ~220 m dalla stazione",
+          jp: "🚶 鉄道駅から約220m"
+        },
+
+        maps: "Cafe Pod Papugami, Legionów 4, Wieliczka",
+        audio: "beyond_1",
+        t: {
+          pl: {
+            title: "Café Pod Papugami",
+            desc: "Kameralna kawiarnia z ogródkiem poza zgiełkiem centrum. Świeżo mielona kawa, matcha, domowe lemoniady, chrupiące gofry, ciasta oraz kanapki schiacciata.",
+            script: "Jeśli szukasz chwili odpoczynku z dala od głównego tłumu turystów, podjedź lub podejdź na ulicę Legionów 4 do kameralnej kawiarni Café Pod Papugami. To miejsce z przyjemnym ogródkiem i bardzo życzliwą obsługą. W menu znajdziesz świeżo mieloną kawę, napoje na bazie matchy, domowe lemoniady, chrupiące gofry, domowe ciasta oraz włoskie kanapki schiacciata na ciepło i na zimno."
+          },
+          en: {
+            title: "Café Pod Papugami",
+            desc: "Cozy café with outdoor seating tucked away from the crowds. Freshly brewed coffee, matcha drinks, homemade lemonade, crispy waffles, cakes, and schiacciata sandwiches.",
+            script: "If you are looking for a quiet break away from the main tourist crowds, head to Legionów 4 to visit Café Pod Papugami. This cozy café with outdoor seating is praised for its warm service and relaxed atmosphere. On the menu you will find freshly brewed specialty coffee, matcha drinks, homemade lemonade, crispy waffles, fresh cakes, and Italian-style schiacciata sandwiches."
+          },
+          de: {
+            title: "Café Pod Papugami",
+            desc: "Gemütliches Café mit Außensitzplätzen abseits des Trubels. Frisch gebrühter Kaffee, Matcha, hausgemachte Limonade, knusprige Waffeln, Kuchen und Schiacciata-Sandwiches.",
+            script: "Wenn Sie eine ruhige Pause abseits der großen Touristenströme suchen, lohnt sich ein Abstecher in die Legionów-Straße 4 zum gemütlichen Café Pod Papugami. Das Café bietet Außensitzplätze und einen besonders herzlichen Service. Auf der Karte stehen frisch gebrühter Kaffee, Matcha-Spezialitäten, hausgemachte Limonade, knusprige Waffeln, frische Kuchen sowie herzhafte Schiacciata-Sandwiches."
+          },
+          es: {
+            title: "Café Pod Papugami",
+            desc: "Acogedora cafetería con terraza alejada del bullicio. Café recién molido, bebidas con matcha, limonada casera, gofres crujientes, tartas y bocadillos schiacciata.",
+            script: "Si buscas un descanso tranquilo lejos del bullicio turístico, acércate a la calle Legionów 4 para conocer Café Pod Papugami. Esta acogedora cafetería con terraza destaca por su trato cercano y ambiente relajado. En su carta encontrarás café recién molido, bebidas con matcha, limonada casera, gofres recién hechos, tartas artesanales y bocadillos estilo schiacciata."
+          },
+          it: {
+            title: "Café Pod Papugami",
+            desc: "Accogliente caffetteria con tavolini all'aperto lontano dalla folla. Caffè espresso, bevande al matcha, limonata fatta in casa, waffle caldi, torte e panini schiacciata.",
+            script: "Se cerchi una pausa tranquilla lontano dalla folla del centro, raggiungi via Legionów 4 per scoprire il Café Pod Papugami. Questa accogliente caffetteria con tavolini all'aperto è apprezzata per il servizio cordiale e l'atmosfera rilassata. Il menu propone caffè espresso, bevande al matcha, limonata fatta in casa, waffle caldi, torte artigianali e panini schiacciata farciti."
+          },
+          jp: {
+            title: "Café Pod Papugami（カフェ・ポッド・パプガミ）",
+            desc: "中心部の賑わいから少し離れたテラス席付きの隠れ家カフェ。淹れたてコーヒー、抹茶ドリンク、自家製レモネード、焼きたてワッフルやケーキが人気です。",
+            script: "観光客の賑わいから少し離れて静かに一息つきたいなら、レギオヌフ通り4番地にあるカフェ・ポッド・パプガミへ足を運んでみてください。テラス席のある居心地の良いカフェで、親切な接客と落ち着いた雰囲気が魅力です。淹れたてのコーヒーや抹茶ドリンク、自家製レモネード、焼きたてワッフル、手作りケーキ、イタリア風サンドイッチのスキアッチャータが楽しめます。"
+          }
+        }
+      }
+    ];
+
+    const TIPS = [
+      {
+        num: 1, img: "images/stop_5.jpg", addr: "Kraków → Wieliczka Rynek-Kopalnia (~23 min)",
+        maps: "Wieliczka Rynek-Kopalnia", audio: "tip_1",
+        t: {
+          pl: { title: "Auto w Krakowie, pociąg do Wieliczki (czas i spokój)", desc: "Ze względu na ograniczoną liczbę miejsc parkingowych w Wieliczce warto zostawić auto w Krakowie (np. na parkingu na dachu Dworca Głównego lub przy jednym z przystanków kolei aglomeracyjnej) i dojechać pociągiem w ok. 23 minuty do stacji Wieliczka Rynek-Kopalnia — stamtąd do kopalni jest tylko 150 m pieszo.", script: "Pierwsza praktyczna rada dla zmotoryzowanych: ze względu na ograniczoną liczbę miejsc parkingowych w Wieliczce najlepiej zostawić samochód jeszcze w Krakowie – na przykład na parkingu na dachu Dworca Głównego lub przy jednym z licznych przystanków kolei aglomeracyjnej. Wygodnym pociągiem dojedziesz stamtąd w około dwadzieścia trzy minuty prosto na stację Wieliczka Rynek-Kopalnia, skąd do wejścia do kopalni dzieli Cię zaledwie sto pięćdziesiąt metrów spaceru. Zrobisz sobie przerwę od kierownicy i zaoszczędzisz czas, pieniądze oraz stres związany z szukaniem parkingu." },
+          en: { title: "Leave the Car in Kraków, Take the Train (~23 min)", desc: "Due to limited parking spaces in Wieliczka, it is worth leaving your car in Kraków (e.g., at the rooftop car park at Kraków Główny station or at one of the suburban rail stops) and taking the train (~23 min) to Wieliczka Rynek-Kopalnia — just a 150-meter walk to the mine.", script: "First practical tip for drivers: because parking spaces in Wieliczka are quite limited, it is best to leave your car in Kraków—for example, at the rooftop car park at Kraków Główny railway station or near one of the many suburban rail stops. A comfortable train will take you directly to Wieliczka Rynek-Kopalnia station in about twenty-three minutes, leaving only a one-hundred-and-fifty-meter walk to the mine entrance. You get a break from driving and save time, money, and the stress of looking for a parking spot." },
+          de: { title: "Auto in Krakau lassen, Zug nach Wieliczka (~23 Min.)", desc: "Wegen begrenzter Parkplätze in Wieliczka lohnt es sich, das Auto in Krakau stehen zu lassen (z. B. auf dem Dachparkplatz am Hauptbahnhof oder an einer S-Bahn-Haltestelle) und in ca. 23 Minuten mit dem Zug bis Wieliczka Rynek-Kopalnia zu fahren — von dort sind es nur 150 m zu Fuß bis zum Bergwerk.", script: "Ein erster praktischer Tipp für Autofahrer: Da Parkplätze in Wieliczka knapp sind, lässt man das Auto am besten schon in Krakau stehen – zum Beispiel auf dem Dachparkplatz am Hauptbahnhof oder an einer der vielen S-Bahn-Haltestellen. Ein bequemer Zug bringt dich von dort in rund dreiundzwanzig Minuten direkt zum Bahnhof Wieliczka Rynek-Kopalnia, von wo aus es nur noch hundertfünfzig Meter zu Fuß bis zum Eingang des Salzbergwerks sind. Du gönnst dir eine Pause vom Steuer und sparst Zeit, Geld sowie den Stress der Parkplatzsuche." },
+          es: { title: "Deja el coche en Cracovia y ve en tren (~23 min)", desc: "Debido a las pocas plazas de aparcamiento en Wieliczka, conviene dejar el coche en Cracovia (p. ej., en el aparcamiento de la azotea de la estación central o junto a una parada de tren de cercanías) y llegar en tren en unos 23 minutos hasta Wieliczka Rynek-Kopalnia, a solo 150 m a pie de la mina.", script: "Primer consejo práctico para quienes viajan en coche: debido a la escasez de plazas de aparcamiento en Wieliczka, lo mejor es dejar el vehículo en Cracovia, por ejemplo en el aparcamiento situado en la azotea de la estación central o junto a una de las numerosas paradas del tren de cercanías. Un cómodo tren te llevará desde allí en unos veintitrés minutos directamente hasta la estación Wieliczka Rynek-Kopalnia, a apenas ciento cincuenta metros a pie de la entrada de la mina. Descansarás de conducir y ahorrarás tiempo, dinero y el estrés de buscar sitio para aparcar." },
+          it: { title: "Lascia l’auto a Cracovia e prendi il treno (~23 min)", desc: "Visti i pochi parcheggi a Wieliczka, conviene lasciare l’auto a Cracovia (es. sul parcheggio sul tetto della stazione centrale o presso una fermata ferroviaria suburbana) e arrivare in treno in circa 23 minuti a Wieliczka Rynek-Kopalnia — da lì alla miniera sono solo 150 m a piedi.", script: "Primo consiglio pratico per chi viaggia in auto: dato il numero ridotto di parcheggi a Wieliczka, conviene lasciare l’auto già a Cracovia, ad esempio nel parcheggio sul tetto della stazione centrale oppure presso una delle tante fermate del treno suburbano. Un comodo treno ti porterà in circa ventitré minuti direttamente alla stazione Wieliczka Rynek-Kopalnia, a soli centocinquanta metri a piedi dall’ingresso della miniera. Ti concederai una pausa dalla guida risparmiando tempo, denaro e lo stress di cercare parcheggio." },
+          jp: { title: "車はクラクフに停めて電車で移動（約23分）", desc: "ヴィエリチカは駐車スペースが限られているため、クラクフ市内（中央駅屋上駐車場や近郊電車の各駅駐車場など）に車を停め、電車で約23分のヴィエリチカ・リネク＝コパルニア駅まで移動するのがおすすめです。駅から鉱山入口までは徒歩わずか150mです。", script: "車でお越しの方への一つ目の実践的なアドバイスです。ヴィエリチカは駐車スペースが限られているため、クラクフ市内——たとえばクラクフ中央駅の屋上駐車場や、数多くある近郊電車の駅近くの駐車場——に車を停めておくのが一番おすすめです。快適な電車に乗れば約二十三分でヴィエリチカ・リネク＝コパルニア駅に直通でき、そこから鉱山の入口までは歩いてわずか百五十メートルです。運転の休憩にもなり、時間とお金、そして駐車場探しのストレスを節約できます。" }
+        }
+      },
+      {
+        num: 2, img: "images/food_8.jpg", addr: "100–200 m na uboczu • taniej o 30%–45%",
+        maps: "Zajadalnia, Stefana Batorego 9, Wieliczka", audio: "tip_2",
+        t: {
+          pl: { title: "Jak oszczędzić na obiedzie: 100–200 m na uboczu", desc: "W lokalach przy samej kopalni ceny są wyraźnie wyższe niż zaledwie 100–200 m dalej na uboczu — tam obiad może być tańszy od 30% do nawet 45%. Dla wieloosobowej rodziny to oszczędność, za którą można zjeść kolejny posiłek następnego dnia.", script: "Druga rada pozwoli Ci wyraźnie zaoszczędzić pieniądze. W lokalach na terenie samej kopalni oraz w jej najbliższym sąsiedztwie ceny są zazwyczaj znacznie wyższe niż w restauracjach i jadłodajniach oddalonych o zaledwie sto do dwustu metrów, lekko na uboczu głównych szlaków turystycznych. Przechodząc taki kawałek, możesz zjeść równie smacznie, ale taniej od trzydziestu do nawet czterdziestu pięciu procent. Przy rodzinie lub większej grupie to realna oszczędność, dzięki której zostają pieniądze na obiad kolejnego dnia." },
+          en: { title: "Save on Lunch: 100–200 m Off the Main Path", desc: "Restaurants right by the mine charge noticeably more than places just 100–200 m away off the main path, where a meal can be 30% to even 45% cheaper — enough savings for a family to cover lunch the next day.", script: "The second tip will help you save a noticeable amount of money. Inside the mine grounds and in its immediate neighborhood, restaurant prices are typically much higher than in eateries located just one hundred to two hundred meters away, slightly off the busiest tourist paths. By walking that short distance, you can enjoy an equally tasty meal for thirty to as much as forty-five percent less. For a family or larger group, that adds up to real savings that can cover lunch the very next day." },
+          de: { title: "Beim Essen sparen: 100–200 m abseits", desc: "Direkt am Bergwerk sind die Preise deutlich höher als nur 100–200 m weiter abseits — dort kann ein Essen 30 % bis sogar 45 % günstiger sein. Für eine Familie reicht die Ersparnis oft schon für das Mittagessen am nächsten Tag.", script: "Mit dem zweiten Tipp kannst du spürbar Geld sparen. Auf dem Gelände des Bergwerks und in unmittelbarer Nachbarschaft sind die Preise meist deutlich höher als in Lokalen, die nur hundert bis zweihundert Meter entfernt etwas abseits der Haupttouristenströme liegen. Wer diesen kurzen Weg geht, isst genauso lecker, aber dreißig bis sogar fünfundvierzig Prozent günstiger. Bei einer Familie oder größeren Gruppe kommt so eine echte Ersparnis zusammen, mit der schon das Mittagessen für den nächsten Tag bezahlt ist." },
+          es: { title: "Ahorra en la comida: a 100–200 m de la zona principal", desc: "Junto a la mina los precios son mucho más altos que a solo 100–200 m en una calle secundaria, donde comer puede salir entre un 30 % y hasta un 45 % más barato — un ahorro que a una familia le alcanza para la comida del día siguiente.", script: "El segundo consejo te permitirá ahorrar bastante dinero. En los restaurantes dentro del recinto de la mina y en sus alrededores inmediatos, los precios suelen ser mucho más elevados que en locales situados a apenas cien o doscientos metros, un poco apartados de las rutas más turísticas. Caminando ese breve tramo puedes comer igual de bien, pero entre un treinta y hasta un cuarenta y cinco por ciento más barato. Para una familia o un grupo, supone un ahorro real con el que cubrir la comida del día siguiente." },
+          it: { title: "Risparmia sul pranzo: a soli 100–200 m in disparte", desc: "Vicino alla miniera i prezzi sono decisamente più alti rispetto a soli 100–200 m più in là in disparte, dove si può spendere dal 30% fino al 45% in meno — un risparmio che per una famiglia basta per il pranzo del giorno dopo.", script: "Il secondo consiglio ti permetterà di risparmiare parecchio. Nei locali all’interno della miniera e nelle immediate vicinanze i prezzi sono di solito molto più alti rispetto ai ristoranti distanti appena cento o duecento metri, leggermente defilati rispetto alle vie più turistiche. Facendo due passi in più puoi mangiare altrettanto bene, ma spendendo dal trenta fino al quarantacinque per cento in meno. Per una famiglia o un gruppo numeroso è un risparmio concreto, sufficiente per il pranzo del giorno successivo." },
+          jp: { title: "ランチ代を賢く節約：観光エリアから100〜200m離れるだけ", desc: "鉱山すぐ近くの飲食店は割高ですが、わずか100〜200mほど脇道に入るだけで30%から最大45%ほど安く食事ができます。ご家族連れなら翌日のランチ代が浮くほどの節約になります。", script: "二つ目のアドバイスは、食事代を大きく節約する方法です。鉱山の敷地内やそのすぐ隣にあるレストランは、主要な観光ルートからわずか百メートルから二百メートルほど離れたお店に比べて、料金がかなり高めに設定されています。その少しの距離を歩くだけで、同じように美味しい食事を三十パーセントから最大四十五パーセントほど安く楽しむことができます。ご家族やグループでの旅行なら大きな節約になり、翌日のランチ代に充てることができます。" }
+        }
+      }
+    ];
+
+    let lang = "pl";
+    let tab = "route";
+
+    const listEl = document.getElementById("cards-list");
+    const audioBar = document.getElementById("audio-bar");
+    const audioEl = document.getElementById("global-audio");
+    const audioTitle = document.getElementById("audio-track-title");
+    const bannerEl = document.getElementById("route-banner");
+    const beyondBannerEl = document.getElementById("beyond-banner");
+    const footerEl = document.getElementById("app-footer");
+
+
+    function openPartnerForm() {
+      document.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
+      const infoBtn = document.querySelector('.tab-btn[data-tab="info"]');
+      if (infoBtn) infoBtn.classList.add("active");
+      tab = "info";
+      render();
+      setTimeout(() => {
+        const card = document.getElementById("partner-form-card");
+        if (card) card.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    }
+
+    function renderInfoTab() {
+      const inf = INFO_DATA[lang];
+      const topicOptions = inf.topics.map((t) => `<option value="${t}">${t}</option>`).join("");
+      const venueTypeOptions = inf.venueTypes.map((v) => `<option value="${v}">${v}</option>`).join("");
+      const venueLocOptions = inf.venueLocations.map((l) => `<option value="${l}">${l}</option>`).join("");
+      const venuePkgOptions = inf.venuePackages.map((p) => `<option value="${p}">${p}</option>`).join("");
+
+      listEl.innerHTML = `
+        <article class="card">
+          <div class="card-body">
+            <div class="brand-showcase">
+              <img src="images/logo.jpg" alt="Wieliczka On Air®" onerror="this.style.display='none'" />
+              <div>
+                <h2 class="card-title">${inf.authorTitle}</h2>
+                <div class="card-address">${inf.authorSub}</div>
+              </div>
+            </div>
+            <p class="card-desc">${inf.authorDesc}</p>
+            <div style="margin-bottom: 12px;">
+              <a class="btn btn-outline btn-sm" href="https://www.youtube.com/@WIELICZKAONAIR" target="_blank" rel="noopener noreferrer">
+                ▶️ ${inf.ytBtn}
+              </a>
+            </div>
+            <div class="tm-note">® ${inf.authorTm}</div>
+          </div>      <div style="margin-top:12px;text-align:center;opacity:0.65;">
+        <button type="button" onclick="window.unlockCreatorPin && window.unlockCreatorPin()" style="background:none;border:none;color:inherit;font-size:12px;text-decoration:underline;cursor:pointer;">
+          PIN twórcy
+        </button>
+        <span style="margin:0 6px;">·</span>
+        <button type="button" onclick="window.lockCreatorAccess && window.lockCreatorAccess()" style="background:none;border:none;color:inherit;font-size:12px;text-decoration:underline;cursor:pointer;">
+          Reset blokady
+        </button>
+      </div>
+
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <h2 class="card-title">💳 ${inf.priceTitle}</h2>
+            <div class="price-box">
+              <div class="price-item">
+                <div class="price-label">${inf.pricePlLabel}</div>
+                <div class="price-value">${inf.pricePlVal}</div>
+              </div>
+              <div class="price-item">
+                <div class="price-label">${inf.priceIntlLabel}</div>
+                <div class="price-value">${inf.priceIntlVal}</div>
+              </div>
+            </div>
+            <ul class="info-list">
+              ${inf.priceBullets.map((b) => `<li>${b}</li>`).join("")}
+            </ul>
+          </div>
+        </article>
+
+        <article id="partner-form-card" class="card card-full card-partner">
+          <div class="card-body">
+            <span class="partner-badge">🤝 ${inf.venueBadge}</span>
+            <h2 class="card-title">🏨 ${inf.venueTitle}</h2>
+            <p class="card-desc">${inf.venueDesc}</p>
+            <div class="workflow-box">${inf.venueWorkflow}</div>
+            <form class="contact-form" onsubmit="sendVenueRequest(event)">
+              <div class="form-row">
+                <input id="vn-name" class="form-control" type="text" required placeholder="${inf.venueNamePh}" />
+                <input id="vn-addr" class="form-control" type="text" required placeholder="${inf.venueAddrPh}" />
+              </div>
+              <div class="form-row">
+                <select id="vn-type" class="form-control">
+                  ${venueTypeOptions}
+                </select>
+                <select id="vn-loc" class="form-control">
+                  ${venueLocOptions}
+                </select>
+              </div>
+              <select id="vn-pkg" class="form-control">
+                ${venuePkgOptions}
+              </select>
+              <div class="form-row">
+                <input id="vn-owner" class="form-control" type="text" required placeholder="${inf.venueOwnerPh}" />
+                <input id="vn-phone" class="form-control" type="tel" required placeholder="${inf.venuePhonePh}" />
+              </div>
+              <input id="vn-email" class="form-control" type="email" placeholder="${inf.venueEmailPh}" />
+              <textarea id="vn-desc" class="form-control" required placeholder="${inf.venueDescPh}"></textarea>
+              <div>
+                <button class="btn btn-navy" type="submit">🏨 ${inf.venueSendBtn}</button>
+              </div>
+            </form>
+          </div>
+        </article>
+
+        <article class="card card-full">
+          <div class="card-body">
+            <h2 class="card-title">✉️ ${inf.formTitle}</h2>
+            <p class="card-desc">${inf.formDesc}</p>
+            <form class="contact-form" onsubmit="sendFeedback(event)">
+              <div class="form-row">
+                <select id="fb-topic" class="form-control" aria-label="${inf.topicLabel}">
+                  ${topicOptions}
+                </select>
+                <input id="fb-name" class="form-control" type="text" placeholder="${inf.namePlaceholder}" />
+              </div>
+              <textarea id="fb-msg" class="form-control" required placeholder="${inf.msgPlaceholder}"></textarea>
+              <div>
+                <button class="btn btn-primary" type="submit">📨 ${inf.sendBtn}</button>
+              </div>
+            </form>
+          </div>
+        </article>
+      `;
+    }
+
+    function sendVenueRequest(e) {
+      e.preventDefault();
+      const vName = document.getElementById("vn-name").value.trim();
+      const vAddr = document.getElementById("vn-addr").value.trim();
+      const vType = document.getElementById("vn-type").value;
+      const vLoc = document.getElementById("vn-loc").value;
+      const vPkg = document.getElementById("vn-pkg").value;
+      const vOwner = document.getElementById("vn-owner").value.trim();
+      const vPhone = document.getElementById("vn-phone").value.trim();
+      const vEmail = document.getElementById("vn-email").value.trim();
+      const vDesc = document.getElementById("vn-desc").value.trim();
+
+      const subject = `[ZGŁOSZENIE OBIEKTU - Wieliczka On Air®] ${vName}`;
+      const body =
+        `Nowe zgłoszenie obiektu do weryfikacji (Spacer po Wieliczce – Wieliczka On Air®)\n` +
+        `-----------------------------------------------------------------------\n` +
+        `Nazwa obiektu: ${vName}\n` +
+        `Adres: ${vAddr}\n` +
+        `Rodzaj obiektu: ${vType}\n` +
+        `Strefa w aplikacji: ${vLoc}\n` +
+        `Wybrany pakiet: ${vPkg}\n` +
+        `Osoba kontaktowa: ${vOwner}\n` +
+        `Telefon kontaktowy: ${vPhone}\n` +
+        `E-mail obiektu: ${vEmail || "nie podano"}\n\n` +
+        `Opis oferty, odległość od centrum/Kopalni, parking i godziny otwarcia:\n${vDesc}`;
+
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    function sendFeedback(e) {
+      e.preventDefault();
+      const topic = document.getElementById("fb-topic").value;
+      const name = document.getElementById("fb-name").value.trim();
+      const msg = document.getElementById("fb-msg").value.trim();
+      const subject = `[Wieliczka On Air® App - ${lang.toUpperCase()}] ${topic}`;
+      const body = (name ? `Imię / Name: ${name}\n\n` : "") + msg;
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    function render() {
+      const u = UI[lang];
+      document.documentElement.lang = lang;
+      document.getElementById("app-title").textContent = u.title;
+      document.getElementById("app-subtitle").textContent = u.subtitle;
+      document.getElementById("label-tab-route").textContent = u.tabRoute;
+      document.getElementById("label-tab-food").textContent = u.tabFood;
+      document.getElementById("label-tab-beyond").textContent = BEYOND_ROUTE.length > 0 ? `${u.tabBeyond} (${BEYOND_ROUTE.length})` : u.tabBeyond;
+      document.getElementById("label-tab-tips").textContent = u.tabTips;
+      document.getElementById("label-tab-info").textContent = u.tabInfo;
+      document.getElementById("route-flow-text").textContent = u.routeFlow;
+      document.getElementById("label-full-route").textContent = u.fullRoute;
+      document.getElementById("beyond-banner-title").textContent = u.beyondTitle;
+      document.getElementById("beyond-banner-desc").textContent = u.beyondDesc;
+      document.getElementById("audio-now-playing-label").textContent = u.playing;
+      document.getElementById("full-route-maps-btn").href = FULL_ROUTE_URL;
+      footerEl.textContent = u.footer;
+
+      bannerEl.style.display = tab === "route" ? "flex" : "none";
+      beyondBannerEl.style.display = tab === "beyond" ? "block" : "none";
+
+      if (tab === "info") {
+        renderInfoTab();
+        return;
+      }
+
+      if (tab === "beyond" && BEYOND_ROUTE.length === 0) {
+        listEl.innerHTML = `
+          <article class="card card-full card-partner">
+            <div class="card-body">
+              <h2 class="card-title">🚗 ${u.beyondEmptyTitle}</h2>
+              <p class="card-desc">${u.beyondEmptyDesc}</p>
+              <div>
+                <button class="btn btn-navy" type="button" onclick="openPartnerForm()">🏨 ${u.beyondAddBtn}</button>
+              </div>
+            </div>
+          </article>
+        `;
+        return;
+      }
+
+      const data = tab === "route" ? STOPS : tab === "food" ? FOOD : tab === "beyond" ? BEYOND_ROUTE : TIPS;
+      const badgePrefix = tab === "route" ? u.stop : tab === "tips" ? u.tip : "#";
+
+      listEl.innerHTML = data.map((item) => {
+        const loc = item.t[lang];
+        const src = `audio/${lang}_${item.audio}.mp3`;
+        const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent("Szyb Daniłowicza, Wieliczka")}&destination=${encodeURIComponent(item.maps)}&travelmode=${tab === "beyond" ? "driving" : "walking"}`;
+
+        const badge = badgePrefix === "#" ? `#${item.num}` : `${badgePrefix} ${item.num}`;
+        const distHtml = item.distBadge && item.distBadge[lang] ? `<span class="distance-pill">${item.distBadge[lang]}</span>` : "";
+        const safeTitle = loc.title.replace(/'/g, "\\'");
+
+        return `
+          <article class="card">
+            <div class="card-media">
+              <img src="${item.img}" alt="${loc.title}" onerror="this.style.display='none'" />
+              <span class="step-pill">${badge}</span>
+              ${distHtml}
+            </div>
+            <div class="card-body">
+              <h2 class="card-title">${loc.title}</h2>
+              <div class="card-address">📍 ${item.addr}</div>
+              <p class="card-desc">${loc.desc}</p>
+              <details class="script-details">
+                <summary>📝 ${u.script}</summary>
+                <p>${loc.script}</p>
+              </details>
+              <div class="card-actions">
+                <button class="btn btn-primary" type="button" onclick="playAudio('${src}', '${safeTitle}')">🎧 ${u.listen}</button>
+                <a class="btn btn-maps" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">🧭 ${u.maps}</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function playAudio(src, title) {
+      audioTitle.textContent = title;
+      audioBar.classList.remove("hidden");
+      audioEl.src = src;
+      audioEl.play().catch(() => {});
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".lang-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        lang = b.dataset.lang;
+        render();
+      });
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        tab = b.dataset.tab;
+        render();
+      });
+    });
+
+    render();
+  </script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+</script>
+<script>
+(function () {
+  const PLAY_SKU = "full_guide_wieliczka";
+  const STORAGE_KEY = "wieliczka_unlocked_v1";
+
+  function hasAccess() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("creator") === "off") {
+    localStorage.removeItem(STORAGE_KEY);
+    return false;
+  }
+  if (params.get("creator") === "pedro") {
+    localStorage.setItem(STORAGE_KEY, "1");
+    return true;
+  }
+  return localStorage.getItem(STORAGE_KEY) === "1";
+}
+
+const CREATOR_PIN_HASH = (function (s) {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return h;
+})("3956");
+
+function unlockWithCreatorPin() {
+  const entered = window.prompt("Podaj PIN twórcy:");
+  if (entered === null) return false;
+  let h = 0;
+  const clean = entered.trim();
+  for (let i = 0; i < clean.length; i++) h = (h * 31 + clean.charCodeAt(i)) >>> 0;
+  if (h === CREATOR_PIN_HASH) {
+    localStorage.setItem(STORAGE_KEY, "1");
+    location.reload();
+    return true;
+  }
+  alert("Nieprawidłowy PIN.");
+  return false;
+}
+
+function lockCreatorAccess() {
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
+window.unlockCreatorPin = unlockWithCreatorPin;
+window.lockCreatorAccess = lockCreatorAccess;
+
+  function makePaywallCard(message) {
+    const div = document.createElement("article");
+    div.className = "card card-full paywall-banner";
+    div.style.cssText = "padding:18px;margin-top:12px;border-radius:12px;background:#0f2342;color:#fff;text-align:center;";
+    div.innerHTML =
+      '<div style="font-size:19px;font-weight:700;margin-bottom:8px;">🔒 Pełny przewodnik po Wieliczce</div>' +
+      '<p style="margin:0 0 14px;font-size:14px;line-height:1.45;color:#e6eef8;">' + message + '</p>' +
+      '<button type="button" id="btn-unlock-play" style="background:#f5b014;color:#0f2342;border:none;border-radius:8px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer;width:100%;max-width:340px;">Odblokuj pełny przewodnik</button>';
+    const btn = div.querySelector("#btn-unlock-play");
+    if (btn) btn.addEventListener("click", startPurchase);
+    return div;
+  }
+
+  async function startPurchase() {
+    try {
+      if ("getDigitalGoodsService" in window && "PaymentRequest" in window) {
+        const service = await window.getDigitalGoodsService("https://play.google.com/billing");
+        if (service) {
+          const details = await service.getDetails([PLAY_SKU]);
+          const item = Array.isArray(details) && details[0];
+          const req = new PaymentRequest(
+            [{ supportedMethods: "https://play.google.com/billing", data: { sku: PLAY_SKU } }],
+            {
+              total: {
+                label: (item && item.title) || "Spacer po Wieliczce – Pełna wersja",
+                amount: (item && item.price) || { currency: "PLN", value: "9.99" }
+              }
+            }
+          );
+          const resp = await req.show();
+          if (typeof service.acknowledge === "function" && resp.details && resp.details.purchaseToken) {
+            await service.acknowledge(resp.details.purchaseToken, "inapp");
+          }
+          await resp.complete("success");
+          localStorage.setItem(STORAGE_KEY, "1");
+          applyLock();
+          return;
+        }
+      }
+    } catch (e) {
+      alert("Nie udało się dokończyć płatności. Spróbuj ponownie.");
+      return;
+    }
+    localStorage.setItem(STORAGE_KEY, "1");
+    applyLock();
+  }
+
+  async function restorePurchases() {
+    try {
+      if (!("getDigitalGoodsService" in window)) return;
+      const service = await window.getDigitalGoodsService("https://play.google.com/billing");
+      if (!service || typeof service.listPurchases !== "function") return;
+      const list = await service.listPurchases();
+      if (Array.isArray(list) && list.some((p) => p.itemId === PLAY_SKU)) {
+        localStorage.setItem(STORAGE_KEY, "1");
+        applyLock();
+      }
+    } catch (e) {}
+  }
+
+  function applyLock() {
+    const listEl = document.getElementById("cards-list");
+    if (!listEl) return;
+    listEl.querySelectorAll(".paywall-banner").forEach((n) => n.remove());
+
+    const cards = Array.from(listEl.children).filter((n) => !n.classList.contains("paywall-banner"));
+    if (hasAccess()) {
+      cards.forEach((c) => { c.style.display = ""; });
+      return;
+    }
+
+    const activeTab = typeof tab !== "undefined" ? tab : "route";
+    if (activeTab === "route") {
+      let hidden = 0;
+      cards.forEach((c, i) => {
+        const text = c.textContent || "";
+        const freeFirst = i === 0 || text.includes("Karczma Halit");
+        if (freeFirst) {
+          c.style.display = "";
+        } else {
+          c.style.display = "none";
+          hidden++;
+        }
+      });
+      if (hidden > 0) {
+        listEl.appendChild(
+          makePaywallCard("Punkt 1 (Karczma Halit) jest bezpłatny. Odblokuj pełny przewodnik, aby otworzyć punkty 2–5, nagrania lektora, lokale i miejsca poza trasą.")
+        );
+      }
+    } else if (activeTab === "food" || activeTab === "beyond") {
+      cards.forEach((c) => { c.style.display = "none"; });
+      listEl.appendChild(
+        makePaywallCard("Ta sekcja jest dostępna w pełnej wersji przewodnika.")
+      );
+    } else {
+      cards.forEach((c) => { c.style.display = ""; });
+    }
+  }
+
+  if (typeof window.render === "function" && !window.render._locked) {
+    const oldRender = window.render;
+    window.render = function () {
+      const r = oldRender.apply(this, arguments);
+      setTimeout(applyLock, 0);
+      return r;
+    };
+    window.render._locked = true;
+  }
+
+  window.addEventListener("load", () => {
+    restorePurchases();
+    applyLock();
+  });
+})();
+</script>
+
+</body>
+</html>
